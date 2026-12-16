@@ -520,6 +520,147 @@
       .lgrp { padding: 14px 16px; }
       .ledger-top { padding: 16px; }
     }
+
+    /* =====================================================================
+       v3 — Contas a Pagar: Única, Estate, copiar mês, patrimônio líquido
+       ===================================================================== */
+    .pill-t { border: 1px solid var(--card-border); background: #fff; color: var(--text-muted); border-radius: 99px; padding: 2px 9px; font-size: .68rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: .15s; }
+    .pill-t:hover { border-color: var(--primary-gold); color: var(--text-main); }
+    .pill-t.on.u { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .pill-t.on.e { background: #fef3c7; color: #92400e; border-color: #e6cc8d; }
+    .ledger.compacto .pill-t { padding: 0 7px; font-size: .64rem; }
+    .lrow.estate { box-shadow: inset 3px 0 0 var(--primary-gold); }
+    #aba-gastos .form-container .inline-form { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .ins-more summary { cursor: pointer; font-size: .82rem; font-weight: 800; color: var(--primary-gold-dark); margin: 12px 0 10px; }
+    .ins-more summary:hover { text-decoration: underline; }
+    #pos-busca { min-width: 220px; }
+    .chk-inline { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+    .banner-puxar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #f3e1a3; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: .86rem; font-weight: 700; color: #92400e; }
+    .banner-puxar .sp { flex: 1; }
+    .banner-puxar .btn-action { padding: 8px 16px; font-size: .8rem; }
+    #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: .86rem; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; z-index: 3000; max-width: 90vw; text-align: center; }
+    #toast.on { opacity: 1; transform: translateX(-50%); }
+
+    /* Patrimônio líquido (usado em Contas e em State) */
+    .pl-top { display: grid; grid-template-columns: minmax(220px, 1fr) 1.4fr; gap: 28px; align-items: center; margin-bottom: 18px; }
+    .pl-lbl { font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+    .pl-val { font-family: 'Fraunces', Georgia, serif; font-size: 2.5rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: #0b1220; margin-top: 4px; }
+    .pl-val.neg { color: var(--danger); }
+    .pl-bar .seg { background: #ece6d4; margin-top: 0; }
+    .pl-bar .seg-legend { color: #6b6450; }
+    .pl-bar .seg-legend b { color: #0b1220; }
+    .pl-rows .hl span small { display: block; font-size: .74rem; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+    .pl-rows .hl.tot { border-bottom: none; border-top: 2px solid #0b1220; margin-top: 4px; padding-top: 14px; font-size: .95rem; }
+    .pl-empty { margin-top: 16px; padding: 14px 16px; border: 1px dashed #d9cfae; border-radius: 12px; font-size: .84rem; font-weight: 600; color: var(--text-muted); line-height: 1.55; }
+    .bens { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 18px; }
+    .bem { border: 1px solid #e8e2d2; background: #fff; border-radius: 14px; padding: 16px 18px; }
+    .bem-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 800; }
+    .bem-top span { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; font-weight: 600; }
+    .bem-sub { font-size: .78rem; font-weight: 600; color: var(--text-muted); line-height: 1.5; }
+    .bem-base { margin-top: 12px; display: grid; gap: 6px; }
+    .bem-base label { font-size: .74rem; font-weight: 800; color: #6b6450; display: grid; gap: 6px; }
+    .bem-base input { padding: 9px 12px; border: 1px solid #e8e2d2; border-radius: 10px; font-weight: 700; outline: none; width: 100%; }
+    .bem-base input:focus { border-color: #c5a059; box-shadow: 0 0 0 3px rgba(197,160,89,.24); }
+    .bem-base .sync-out { margin: 0; text-align: left; }
+
+    /* =====================================================================
+       v3 — State: investimentos (sub-navegação, KPIs, posições expansíveis)
+       ===================================================================== */
+    .st-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .st-top .dica { margin: 0; max-width: 300px; text-align: right; }
+    .st-cfg { position: relative; }
+    .st-cfg summary { list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--hair); background: #fff; display: grid; place-items: center; font-size: 1.1rem; }
+    .st-cfg summary::-webkit-details-marker { display: none; }
+    .st-cfg .pop { position: absolute; right: 0; top: 52px; z-index: 30; width: 290px; background: #fff; border: 1px solid var(--hair); border-radius: 14px; padding: 16px; box-shadow: 0 22px 44px -22px rgba(11,18,32,.4); display: grid; gap: 12px; }
+    .st-cfg .pop label { font-size: .76rem; font-weight: 800; color: var(--text-muted); display: grid; gap: 6px; }
+    .st-cfg .pop input { padding: 10px 12px; border: 1px solid var(--hair); border-radius: 10px; font-weight: 600; outline: none; }
+
+    .subnav { display: flex; gap: 2px; border-bottom: 1px solid var(--hair); margin: -10px 0 26px; overflow-x: auto; position: sticky; top: -36px; background: var(--bg-app); z-index: 5; padding-top: 8px; }
+    .subnav button { background: none; border: none; padding: 12px 20px; font-weight: 800; font-size: .92rem; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; margin-bottom: -1px; transition: color .15s; }
+    .subnav button:hover { color: var(--ink); }
+    .subnav button.on { color: var(--ink); border-bottom-color: var(--gold); }
+    .st-panel { display: none; }
+    .st-panel.on { display: block; }
+
+    #aba-state .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    #aba-state .kpi { background: var(--paper); border: 1px solid var(--hair); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; box-shadow: 0 14px 30px -28px rgba(11,18,32,.5); }
+    #aba-state .kpi span { font-size: .78rem; font-weight: 700; color: var(--text-muted); }
+    #aba-state .kpi b { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); line-height: 1.15; }
+    #aba-state .kpi b.pos { color: var(--success); } #aba-state .kpi b.neg { color: var(--danger); }
+    #aba-state .kpi small { font-size: .76rem; font-weight: 600; color: var(--text-muted); line-height: 1.4; }
+    #aba-state .kpi svg.spark { margin-top: 6px; width: 100%; height: 30px; display: block; }
+
+    .pills { display: inline-flex; gap: 3px; background: #f3eedf; border-radius: 10px; padding: 3px; flex-wrap: wrap; }
+    .pills button { border: none; background: transparent; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: .76rem; color: #6b6450; cursor: pointer; }
+    .pills button small { opacity: .6; margin-left: 3px; }
+    .pills button.on { background: #fff; color: #0b1220; box-shadow: 0 1px 3px rgba(11,18,32,.14); }
+
+    .evo-stats { display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 14px; }
+    .evo-stats span { display: block; font-size: .74rem; font-weight: 700; color: var(--text-muted); }
+    .evo-stats b { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+    .aloc { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; }
+    .rk-bar.t { overflow: visible; position: relative; }
+    .rk-bar.t i { border-radius: 99px; }
+    .rk-bar.t u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #0b1220; border-radius: 2px; }
+
+    #aba-state .ledger.flush { padding: 0; overflow: hidden; }
+    #aba-state details.form-container > summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 1.14rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+    #aba-state details.form-container > summary::-webkit-details-marker { display: none; }
+    #aba-state details.form-container > summary::before { content: '＋'; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #f3eedf; font-size: .95rem; font-weight: 800; }
+    #aba-state details.form-container[open] > summary::before { content: '−'; }
+    #aba-state details.form-container[open] > summary { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--hair); }
+
+    .pos-head, .pos-row { display: grid; grid-template-columns: minmax(190px, 1.5fr) minmax(130px, 1fr) minmax(110px, 1fr) minmax(110px, 1fr) minmax(120px, 1fr) 30px; gap: 16px; align-items: center; padding-left: 24px; padding-right: 24px; }
+    .pos-head { padding-top: 12px; padding-bottom: 12px; font-size: .76rem; font-weight: 700; color: #6b6450; background: #faf6ea; border-bottom: 1px solid var(--hair); }
+    .pos-head .r { text-align: right; }
+    .pos-item { border-bottom: 1px solid #f1ecde; }
+    .pos-item:last-child { border-bottom: none; }
+    .pos-row { padding-top: 16px; padding-bottom: 16px; cursor: pointer; transition: background .15s; }
+    .pos-row:hover { background: #fcf9f1; }
+    .pos-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .pos-name i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .pos-name b { display: block; font-size: 1rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pos-name small, .pos-w small { font-size: .74rem; font-weight: 700; color: var(--text-muted); }
+    .pos-w .rk-bar { margin: 0 0 6px; }
+    .pos-num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pos-num small { display: block; font-size: .74rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .pos-num.gold { color: var(--primary-gold-dark); font-weight: 900; }
+    .pos-num.pos small { color: var(--success); } .pos-num.neg small { color: var(--danger); }
+    .pos-chev { text-align: center; color: var(--text-muted); transition: transform .2s; }
+    .pos-item.open .pos-chev { transform: rotate(180deg); }
+    .pos-item.open > .pos-row { background: #fcf9f1; }
+    .pos-det { padding: 4px 24px 24px; background: #fcfaf3; border-top: 1px dashed var(--hair); }
+    .det-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 4px; }
+    .det-stats div { background: #fff; border: 1px solid var(--hair); border-radius: 12px; padding: 10px 14px; font-size: .74rem; font-weight: 700; color: var(--text-muted); }
+    .det-stats div b { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .det-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0; }
+    .det-grid label { font-size: .74rem; font-weight: 800; color: #6b6450; display: grid; gap: 6px; }
+    .det-grid input, .det-grid select { padding: 10px 12px; border: 1px solid var(--hair); border-radius: 10px; background: #fff; font-weight: 700; font-size: .9rem; outline: none; width: 100%; }
+    .det-grid input:focus, .det-grid select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(197,160,89,.24); }
+    .det-foot { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+    .det-provs { flex: 1; min-width: 240px; }
+    .det-provs .hl { padding: 6px 0; }
+
+    #aba-state table.mini th, #aba-state table.mini td { padding: 10px 12px; }
+    .tag-st { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .72rem; font-weight: 800; }
+    .tag-st.pos { background: #d1fae5; color: #047857; } .tag-st.neg { background: #fee2e2; color: #b91c1c; } .tag-st.mid { background: #fef3c7; color: #92400e; }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+    .sim-grid div { background: #fff; border: 1px solid var(--hair); border-radius: 12px; padding: 10px 14px; font-size: .74rem; font-weight: 700; color: var(--text-muted); }
+    .sim-grid div b { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+    .sim-grid div.ok b { color: var(--success); }
+
+    @media (max-width: 860px) {
+      .pl-top, .aloc { grid-template-columns: 1fr; }
+      .pl-val { font-size: 2rem; }
+      .st-top { justify-content: flex-start; }
+      .st-top .dica { text-align: left; max-width: none; }
+      .subnav { top: -20px; }
+      .pos-head { display: none; }
+      .pos-row { grid-template-columns: 1fr auto; row-gap: 8px; padding-left: 16px; padding-right: 16px; }
+      .pos-row .pos-w { grid-column: 1 / -1; order: 5; }
+      .pos-row .pos-num { text-align: left; }
+      .pos-det { padding: 4px 16px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -618,7 +759,8 @@
           <div class="stat"><span>Renda mensal base<small id="m-renda-nota" class="renda-nota"></small></span><input id="m-renda" class="ghost num renda-in" type="number" step="0.01" min="0" value="3950.00" onchange="setRenda(this.value)" title="Edite a renda: vale deste mês em diante"></div>
           <div class="stat bad"><span>Total a pagar</span><b id="m-total">R$ 0,00</b></div>
           <div class="stat ok"><span>Total liquidado</span><b id="m-pago">R$ 0,00</b></div>
-          <div class="stat"><span>Patrimônio líquido<small class="renda-nota">ativos − parcelas futuras</small></span><b id="m-pl">R$ 0,00</b></div>
+          <div class="stat"><span>Patrimônio líquido<small class="renda-nota">ativos + bens (Estate) − dívidas</small></span><b id="m-pl">R$ 0,00</b></div>
+          <div class="stat"><span>Investido em bens (Estate)<small class="renda-nota">parcelas pagas das contas 🏠 Estate</small></span><b id="m-estate">R$ 0,00</b></div>
         </div>
       </div>
 
@@ -656,10 +798,15 @@
         </div>
       </div>
 
+      <div class="analysis-card" id="card-pl">
+        <div class="analysis-header"><span>Patrimônio líquido e bens (Estate)</span></div>
+        <div id="pl-out"></div>
+      </div>
+
       <div class="form-container">
         <h4>+ Lançar Nova Conta</h4>
         <form onsubmit="adicionarConta(event)" class="inline-form">
-          <input type="text" id="c-nome" placeholder="Descrição da conta" required>
+          <input type="text" id="c-nome" placeholder="Descrição da conta" required oninput="if(/sperta/i.test(this.value))document.getElementById('c-estate').checked=true">
           <input type="number" step="0.01" min="0" id="c-valor" placeholder="Valor (R$)" required>
           <select id="c-cat">
             <option value="Fixa">Contas Fixas</option>
@@ -670,6 +817,8 @@
           <input type="text" id="c-parcela" placeholder="Parcela (3/10, 10x...)" oninput="dicaParcela(this.value)">
           <input type="number" min="1" max="31" id="c-venc" placeholder="Dia do venc. (1-31)">
           <input type="text" id="c-tags" list="dl-tags" placeholder="Etiquetas (vírgula)">
+          <label class="chk-inline" title="Conta de uso único: não é copiada para o mês seguinte"><input type="checkbox" id="c-unico"> Única (não repete)</label>
+          <label class="chk-inline" title="Bem ou imóvel: as parcelas pagas somam no patrimônio líquido"><input type="checkbox" id="c-estate"> 🏠 Estate</label>
           <button type="submit" class="btn-action">Cadastrar</button>
         </form>
         <div class="dica" id="c-dica"></div>
@@ -690,11 +839,14 @@
           <option value="padrao">Ordem original</option><option value="valor">Maior valor</option>
           <option value="nome">Nome A–Z</option><option value="pend">Pendentes primeiro</option>
         </select>
+        <button class="btn-action btn-secondary" onclick="puxarDoMesAnterior()" title="Traz as contas do mês anterior que ainda não estão aqui, com as parcelas atualizadas. Contas únicas e parcelas quitadas ficam de fora.">↻ Copiar do mês anterior</button>
         <span class="sp"></span>
         <label><input type="checkbox" checked onchange="filtro.agrupar=this.checked;renderTabela()"> Agrupar por categoria</label>
         <label title="Linhas mais juntas: mais contas na tela"><input type="checkbox" id="chk-compacto" checked onchange="compacto=this.checked;localStorage.setItem('gd_compacto',compacto?'1':'0');renderTabela()"> Modo compacto</label>
         <label title="Ao editar ou excluir, aplica também nos meses seguintes"><input type="checkbox" id="chk-replicar" onchange="replicar=this.checked;localStorage.setItem('gd_replicar',replicar?'1':'')"> Replicar nos meses seguintes</label>
       </div>
+
+      <div id="puxar-banner"></div>
 
       <div class="ledger">
         <div class="ledger-top">
@@ -710,85 +862,90 @@
       <header>
         <div>
           <h1>State & Gestão de Ativos</h1>
-          <p>Consolidação patrimonial, cotações BRAPI em tempo real, fechamento diário e múltiplos investimentos.</p>
+          <p>Carteira, proventos, metas e patrimônio em um só lugar, com cotações BRAPI e fechamento diário.</p>
+        </div>
+        <div class="st-top">
+          <span id="st-cot-msg" class="dica"></span>
+          <button class="btn-action" id="btn-cot" onclick="atualizarCotacoes(true)">⚡ Atualizar cotações</button>
+          <details class="st-cfg">
+            <summary title="Parâmetros: CDI e token BRAPI">⚙</summary>
+            <div class="pop">
+              <label>CDI a.a. (%) <input type="number" step="0.1" id="st-cdi" onchange="setCdi(this.value)"></label>
+              <label>Token BRAPI.dev (opcional) <input type="password" id="st-token" placeholder="Para dados ilimitados" onchange="setToken(this.value)"></label>
+              <div class="nota" id="st-cot-ts" style="text-align:left;margin:0"></div>
+            </div>
+          </details>
         </div>
       </header>
 
-      <div class="hero">
-        <div class="hero-main">
-          <div class="hero-label">Rendimento Mensal Estimado da Carteira</div>
-          <div class="hero-value" id="st-dividendos">R$ 0,00</div>
-          <div class="hero-sub"><b id="st-anual">R$ 0,00</b> por ano · <b id="st-yield">0,00%</b> ao mês sobre o valor de mercado</div>
-          <div class="chips" id="st-classes"></div>
-          <div class="rota">
-            <div class="rota-top"><span>Rota ao primeiro milhão</span><b id="rota-pct">0%</b></div>
-            <div class="rota-track" id="rota-track"></div>
-            <div class="rota-lbl" id="rota-lbl"></div>
-            <div class="rota-sub" id="rota-sub"></div>
+      <nav class="subnav" id="st-subnav"></nav>
+
+      <!-- ===== VISÃO GERAL ===== -->
+      <div class="st-panel" data-sub="geral">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="hero-label">Rendimento Mensal Estimado da Carteira</div>
+            <div class="hero-value" id="st-dividendos">R$ 0,00</div>
+            <div class="hero-sub"><b id="st-anual">R$ 0,00</b> por ano · <b id="st-yield">0,00%</b> ao mês sobre o valor de mercado</div>
+            <div class="chips" id="st-classes"></div>
+            <div class="rota">
+              <div class="rota-top"><span>Rota ao primeiro milhão</span><b id="rota-pct">0%</b></div>
+              <div class="rota-track" id="rota-track"></div>
+              <div class="rota-lbl" id="rota-lbl"></div>
+              <div class="rota-sub" id="rota-sub"></div>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="stat"><span>Valor total de mercado</span><b id="st-patrimonio">R$ 0,00</b></div>
+            <div class="stat"><span>Ganho de Capital (vs Custo)</span><b id="st-val">R$ 0,00</b></div>
+            <div class="stat"><span>Retorno total acumulado</span><b id="st-ret">0,0%</b></div>
+            <div class="stat"><span>Renda Variável (Ações/FIIs/ETFs)</span><b id="st-rv">R$ 0,00</b></div>
+            <div class="stat"><span>Renda Fixa / CDBs / Tesouro</span><b id="st-rf">R$ 0,00</b></div>
           </div>
         </div>
-        <div class="hero-side">
-          <div class="stat"><span>Valor total de mercado</span><b id="st-patrimonio">R$ 0,00</b></div>
-          <div class="stat"><span>Ganho de Capital (vs Custo)</span><b id="st-val">R$ 0,00</b></div>
-          <div class="stat"><span>Retorno total acumulado</span><b id="st-ret">0,0%</b></div>
-          <div class="stat"><span>Renda Variável (Ações/FIIs/ETFs)</span><b id="st-rv">R$ 0,00</b></div>
-          <div class="stat"><span>Renda Fixa / CDBs / Tesouro</span><b id="st-rf">R$ 0,00</b></div>
-        </div>
-      </div>
 
-      <div class="analysis-card">
-        <div class="analysis-header">💡 Parecer do Agente de Carteira & Insights Analíticos</div>
-        <div class="agente">
-          <div class="score" id="st-score"><div><b id="st-nota">–</b><small id="st-grau">sem dados</small></div></div>
-          <div id="state-insights"></div>
-        </div>
-        <div class="nota">Cálculos automáticos de rendimento bruto/líquido, alíquotas regressivas de IR e concentração por emissor/corretora.</div>
-      </div>
+        <div class="kpis" id="st-kpis"></div>
 
-      <div class="dual">
-        <div class="analysis-card"><div class="analysis-header">🏦 Exposição por Corretora / Banco</div><div id="st-corretoras"></div></div>
         <div class="analysis-card">
-          <div class="analysis-header">📈 Histórico de Proventos Recebidos (R$)</div>
-          <div style="height:230px;position:relative;"><canvas id="chartMes"></canvas></div>
-          <div class="vazio" id="st-mes-vazio" style="display:none">Lance proventos abaixo para ver o histórico.</div>
+          <div class="analysis-header"><span>Parecer do agente de carteira</span></div>
+          <div class="agente">
+            <div class="score" id="st-score"><div><b id="st-nota">–</b><small id="st-grau">sem dados</small></div></div>
+            <div id="state-insights"></div>
+          </div>
+          <div class="nota">Cálculos automáticos de rendimento bruto/líquido, alíquotas regressivas de IR e concentração por ativo, classe e corretora.</div>
+        </div>
+
+        <div class="dual">
+          <div class="analysis-card">
+            <div class="analysis-header">
+              <span>Evolução patrimonial</span>
+              <span class="pills" id="evo-range"></span>
+            </div>
+            <div class="evo-stats" id="evo-stats"></div>
+            <div style="height:240px;position:relative"><canvas id="chartEvo"></canvas></div>
+            <div class="vazio" id="st-evo-vazio" style="display:none">A curva é montada com os fechamentos diários. Ela aparece assim que você buscar cotações ou editar um ativo.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Alocação por classe</span></div>
+            <div class="aloc">
+              <div style="height:190px;position:relative"><canvas id="chartClasses"></canvas></div>
+              <div id="st-aloc-lista"></div>
+            </div>
+            <div class="nota">A marca preta em cada barra é o percentual alvo (defina em Metas).</div>
+          </div>
+        </div>
+
+        <div class="dual">
+          <div class="analysis-card"><div class="analysis-header"><span>Exposição por corretora / banco</span></div><div id="st-corretoras"></div></div>
+          <div class="analysis-card"><div class="analysis-header"><span>Maiores rendimentos mensais</span></div><div id="st-ranking"></div></div>
         </div>
       </div>
 
-      <div class="dashboard-layout">
-        <div class="analysis-card">
-          <div class="analysis-header">🏆 Maiores Rendimentos Mensais</div>
-          <div id="st-ranking"></div>
-        </div>
-        <div class="safra-card">
-          <span class="card-label" style="margin-bottom:12px;display:block;">Alocação do Rendimento por Ativo</span>
-          <div style="height:230px;position:relative;"><canvas id="chartProventos"></canvas></div>
-        </div>
-      </div>
-
-      <div class="analysis-card">
-        <div class="analysis-header">📊 Curva de Evolução Patrimonial (Fechamento Diário)</div>
-        <div style="height:220px;position:relative;"><canvas id="chartEvo"></canvas></div>
-        <div class="vazio" id="st-evo-vazio" style="display:none">O histórico de fechamento é atualizado automaticamente ao buscar cotações.</div>
-      </div>
-
-      <div class="dual">
-        <div class="analysis-card">
-          <div class="analysis-header">Alocação alvo</div>
-          <div id="al-out"></div>
-          <div class="nota">Edite o % alvo de cada classe; o agente indica onde aportar o valor livre do mês.</div>
-        </div>
-        <div class="analysis-card">
-          <div class="analysis-header">Meta de renda e P/VP</div>
-          <div class="toolbar"><label>Renda mensal desejada (R$) <input type="number" min="0" step="50" id="ra-in" style="width:120px" onchange="setMeta('rendaAlvo',this.value)"></label></div>
-          <div id="ra-out"></div>
-        </div>
-      </div>
-
-      <!-- FORMULÁRIO DE CADASTRO DE ATIVOS EXPANDIDO -->
-      <div class="dual">
-        <div class="form-container" style="margin-bottom:0">
-          <h4>+ Cadastrar Ativo / Investimento</h4>
-          <form onsubmit="adicionarAtivo(event)" class="inline-form" style="grid-template-columns:1fr 1fr">
+      <!-- ===== CARTEIRA ===== -->
+      <div class="st-panel" data-sub="carteira">
+        <details class="form-container" id="det-novo-ativo">
+          <summary>Cadastrar ativo / investimento</summary>
+          <form onsubmit="adicionarAtivo(event)" class="inline-form" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
             <select id="st-tipo" onchange="atualizarFormAtivo(this.value)">
               <option value="ACAO">Ação B3 (Ex: PETR4, TAEE11)</option>
               <option value="FII">Fundo Imobiliário (Ex: MXRF11)</option>
@@ -803,57 +960,133 @@
             <input type="number" step="0.01" id="st-preco" placeholder="Preço médio / Aplicação (R$)" required>
             <input type="number" step="0.01" id="st-cot" placeholder="Cotação / Valor Atual (R$)">
             <input type="number" step="0.1" id="st-taxa" placeholder="% do CDI ou % DY a.m." value="100">
-            <button type="submit" class="btn-action" style="grid-column: span 2;">Cadastrar na Carteira</button>
+            <button type="submit" class="btn-action">Cadastrar na carteira</button>
           </form>
           <datalist id="dl-corr"></datalist>
+        </details>
+
+        <div class="toolbar">
+          <input type="search" id="pos-busca" placeholder="🔍 Buscar ativo ou corretora" oninput="posFiltro.busca=this.value;renderCarteira()">
+          <span class="pills" id="pos-classes"></span>
+          <select id="pos-ordem" onchange="posFiltro.ordem=this.value;renderCarteira()">
+            <option value="valor">Maior valor</option>
+            <option value="rend">Maior rendimento</option>
+            <option value="pnl">Maior valorização %</option>
+            <option value="nome">Nome A–Z</option>
+          </select>
+          <span class="sp"></span>
+          <span class="pills" id="pos-vista"></span>
         </div>
-        
-        <div class="form-container" style="margin-bottom:0">
-          <h4>+ Lançar Provento ou Rendimento Recebido</h4>
-          <form onsubmit="lancarProvento(event)" class="inline-form" style="grid-template-columns:1fr 1fr">
-            <select id="pv-ativo" onchange="atualizarInfoCorretoraProvento()" required></select>
-            <input type="month" id="pv-mes" required>
-            <input type="number" step="0.0001" id="pv-valor" placeholder="Provento por cota (R$)" required>
-            <button type="submit" class="btn-action" style="grid-column: span 2;">Lançar Rendimento</button>
-          </form>
-          <div id="pv-corretora-info" style="font-size:0.82rem; font-weight:800; color:var(--primary-gold-dark); margin-top:10px;"></div>
-          <div id="st-hist" style="margin-top:14px"></div>
+
+        <div class="kpis" id="pos-resumo"></div>
+
+        <div class="ledger flush" id="pos-lista-wrap">
+          <div class="ledger-top">
+            <h3>Carteira consolidada</h3>
+            <span style="font-size:.8rem;font-weight:700;color:var(--text-muted)">Clique em um ativo para ver detalhes e editar</span>
+          </div>
+          <div id="pos-lista"></div>
+        </div>
+
+        <div class="ledger flush" id="pos-tab-wrap" style="display:none">
+          <div class="ledger-top">
+            <h3>Tabela completa de posições</h3>
+            <span style="font-size:.8rem;font-weight:700;color:var(--text-muted)">Valores de fechamento armazenados</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ativo / Classe</th>
+                  <th>Corretora</th>
+                  <th class="num">Qtd</th>
+                  <th class="num">Preço Médio</th>
+                  <th class="num">Fechamento / Cotação</th>
+                  <th class="num">Valor de Mercado</th>
+                  <th class="num">Valorização</th>
+                  <th class="num">Rendimento / mês</th>
+                  <th class="num">DY / Taxa Líquida</th>
+                  <th class="num">VP/cota · P/VP</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-ativos"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- BARRA DE COTAÇÃO EM TEMPO REAL BRAPI & PARAMETROS -->
-      <div class="toolbar" style="margin-top:28px">
-        <label>CDI a.a. (%) <input type="number" step="0.1" id="st-cdi" style="width:84px" onchange="setCdi(this.value)"></label>
-        <input type="password" id="st-token" placeholder="Token BRAPI.dev (opcional para dados ilimitados)" style="min-width:260px" onchange="setToken(this.value)">
-        <span class="sp"></span>
-        <span id="st-cot-msg" class="dica" style="margin:0"></span>
-        <button class="btn-action" onclick="atualizarCotacoes(true)">⚡ Buscar Cotações em Tempo Real (BRAPI)</button>
+      <!-- ===== PROVENTOS ===== -->
+      <div class="st-panel" data-sub="proventos">
+        <div class="kpis" id="pv-kpis"></div>
+
+        <div class="dual">
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Proventos recebidos por mês</span></div>
+            <div style="height:260px;position:relative"><canvas id="chartMes"></canvas></div>
+            <div class="vazio" id="st-mes-vazio" style="display:none">Lance proventos abaixo para ver o histórico mensal.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Alocação do rendimento por ativo</span></div>
+            <div style="height:260px;position:relative"><canvas id="chartProventos"></canvas></div>
+          </div>
+        </div>
+
+        <div class="dual">
+          <div class="form-container" style="margin-bottom:0">
+            <h4>Lançar provento ou rendimento recebido</h4>
+            <form onsubmit="lancarProvento(event)" class="inline-form" style="grid-template-columns:1fr 1fr">
+              <select id="pv-ativo" onchange="atualizarInfoCorretoraProvento()" required></select>
+              <input type="month" id="pv-mes" required>
+              <input type="number" step="0.0001" id="pv-valor" placeholder="Provento por cota (R$)" required style="grid-column: span 2">
+              <button type="submit" class="btn-action" style="grid-column: span 2;">Lançar rendimento</button>
+            </form>
+            <div id="pv-corretora-info" style="font-size:.82rem;font-weight:800;color:var(--primary-gold-dark);margin-top:10px;"></div>
+            <div id="st-hist" style="margin-top:14px"></div>
+            <button class="sync-out" id="btn-hist" onclick="histTodos=!histTodos;renderizarState()" style="margin:8px 0 0"></button>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Previsibilidade por ativo</span></div>
+            <div id="pv-prev"></div>
+            <div class="nota">Regularidade mede o quanto o provento oscila entre os meses lançados (mínimo de 3 meses).</div>
+          </div>
+        </div>
       </div>
 
-      <div class="ledger">
-        <div class="ledger-top">
-          <h3>Carteira Consolidada de Ativos & Posições</h3>
-          <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Valores de Fechamento Armazenados</span>
+      <!-- ===== METAS & SIMULADOR ===== -->
+      <div class="st-panel" data-sub="metas">
+        <div class="dual">
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Alocação alvo e próximo aporte</span></div>
+            <div class="toolbar"><label>Valor a aportar (R$) <input type="number" min="0" step="50" id="al-aporte" style="width:130px" onchange="setSim('aporteSim',this.value)"></label></div>
+            <div id="al-out"></div>
+            <div class="nota">Edite o % alvo de cada classe. O agente divide o aporte pelas classes mais abaixo do alvo.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-header"><span>Meta de renda e P/VP</span></div>
+            <div class="toolbar"><label>Renda mensal desejada (R$) <input type="number" min="0" step="50" id="ra-in" style="width:130px" onchange="setMeta('rendaAlvo',this.value)"></label></div>
+            <div id="ra-out"></div>
+          </div>
         </div>
-        <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>Ativo / Classe</th>
-              <th>Corretora</th>
-              <th class="num">Qtd</th>
-              <th class="num">Preço Médio</th>
-              <th class="num">Fechamento / Cotação</th>
-              <th class="num">Valor de Mercado</th>
-              <th class="num">Valorização</th>
-              <th class="num">Rendimento / mês</th>
-              <th class="num">DY / Taxa Líquida</th>
-              <th class="num">VP/cota · P/VP</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-ativos"></tbody>
-        </table>
+
+        <div class="analysis-card">
+          <div class="analysis-header"><span>Simulador: quando chego na minha meta?</span></div>
+          <div class="toolbar">
+            <label>Aporte mensal (R$) <input type="number" min="0" step="50" id="sim-aporte" style="width:130px" onchange="setSim('simAporte',this.value)"></label>
+            <label>Rentabilidade a.a. (%) <input type="number" min="0" step="0.5" id="sim-taxa" style="width:100px" onchange="setSim('simTaxa',this.value)"></label>
+            <label>Meta (R$) <input type="number" min="1000" step="10000" id="sim-meta" style="width:140px" onchange="setSim('simMeta',this.value)"></label>
+          </div>
+          <div id="sim-out"></div>
+          <div style="height:250px;position:relative"><canvas id="chartSim"></canvas></div>
+          <div class="nota">Projeção com aporte constante e rentabilidade líquida informada, sem inflação e sem marcação a mercado. Campos em branco usam o valor sugerido.</div>
+        </div>
+      </div>
+
+      <!-- ===== PATRIMÔNIO ===== -->
+      <div class="st-panel" data-sub="patrimonio">
+        <div class="analysis-card">
+          <div class="analysis-header"><span>Patrimônio líquido e bens (Estate)</span></div>
+          <div id="st-pl-out"></div>
         </div>
       </div>
     </section>
@@ -944,6 +1177,8 @@
     </section>
 
   </main>
+
+  <div id="toast"></div>
 
   <!-- MODAL DE BAIXA -->
   <div class="modal-overlay" id="modalBaixa">
@@ -1100,6 +1335,7 @@
       localStorage.setItem('gd_local_rendas', JSON.stringify(rendas));
       localStorage.setItem('gd_local_metas', JSON.stringify(metas));
       ativos.forEach(a => { if (a.corretora) a.corretora = formatarCorretora(a.corretora); });
+      normalizarDados();
       localStorage.setItem('gd_local_snaps', JSON.stringify(snaps));
       localStorage.setItem('gd_local_mensal', JSON.stringify(bancoMensal));
       localStorage.setItem('gd_local_ativos', JSON.stringify(ativos));
@@ -1208,6 +1444,7 @@
     }
 
     function deslocar(it, diff) {
+      if (diff !== 0 && isUnico(it)) return null; /* conta única não vai para outros meses */
       const p = parseParcela(it.parcela);
       let parcela = it.parcela || '-';
       if (p) {
@@ -1282,7 +1519,7 @@
       if (diff <= 7) return { cls: 'badge-venc', txt: 'Vence em ' + diff + 'd', diff };
       return { cls: 'badge-pendente', txt: 'Pendente · dia ' + d, diff };
     }
-    function dividaRestante(lista) { return lista.reduce((t, i) => { const p = parseParcela(i.parcela); return t + (p ? (parseFloat(i.valor) || 0) * (p.total - p.atual) : 0); }, 0); }
+    function dividaRestante(lista, estate) { return lista.filter(i => isEstate(i) === !!estate).reduce((t, i) => { const p = parseParcela(i.parcela); return t + (p ? (parseFloat(i.valor) || 0) * (p.total - p.atual) : 0); }, 0); }
 
     function linhaConta(i) {
       const v = parseFloat(i.valor) || 0, vp = parseFloat(i.valor_pago || 0), paga = i.status === 'Pago';
@@ -1292,11 +1529,11 @@
         const pct = Math.round(p.atual / p.total * 100), rest = p.total - p.atual;
         pinfo = `<div class="pbar"><i style="width:${pct}%"></i></div><div class="pinfo">${p.atual}/${p.total} · ${rest ? `restam ${rest} (${brl(rest * v)})` : '<span class="badge badge-ultima">Última parcela</span>'}</div>`;
       }
-      return `<div class="lrow ${paga ? 'paga' : ''}">
+      return `<div class="lrow ${paga ? 'paga' : ''} ${isEstate(i) ? 'estate' : ''}">
         <button class="chk" title="${paga ? 'Reabrir conta' : 'Dar baixa'}" onclick="${paga ? `reabrir('${id}')` : `abrirModal('${id}')`}">${paga ? '✓' : ''}</button>
         <div class="c-main">
           <input class="ghost g-nome" value="${esc(i.nome)}" onchange="editar('${id}','nome',this.value)">
-          <div class="tags">${tags.map((t, k) => tagHtml(t, id, k)).join('')}<input class="tag-add" list="dl-tags" placeholder="+ etiqueta" onkeydown="if(event.key==='Enter'||event.key==','){event.preventDefault();addTag('${id}',this.value)}" onchange="addTag('${id}',this.value)"></div>
+          <div class="tags">${tags.map((t, k) => norm(t) === 'unico' ? '' : tagHtml(t, id, k)).join('')}<button class="pill-t u ${isUnico(i) ? 'on' : ''}" title="${isUnico(i) ? 'Conta única: não vai para o mês seguinte (clique para desfazer)' : 'Marcar como única: não é copiada para o mês seguinte'}" onclick="toggleUnico('${id}')">${isUnico(i) ? '✓ Única' : 'Única'}</button><button class="pill-t e ${isEstate(i) ? 'on' : ''}" title="${isEstate(i) ? 'Bem (Estate): as parcelas pagas somam no patrimônio líquido (clique para desfazer)' : 'Marcar como bem (Estate): as parcelas pagas somam no patrimônio líquido'}" onclick="toggleEstate('${id}')">🏠 Estate</button><input class="tag-add" list="dl-tags" placeholder="+ etiqueta" onkeydown="if(event.key==='Enter'||event.key==','){event.preventDefault();addTag('${id}',this.value)}" onchange="addTag('${id}',this.value)"></div>
         </div>
         <div class="c-cat"><select class="ghost" onchange="editar('${id}','categoria',this.value)">${Object.entries(CAT_LABEL).map(([k, l]) => `<option value="${k}" ${k === i.categoria ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         <div class="c-par"><input class="ghost par" value="${i.parcela && i.parcela !== '-' ? esc(i.parcela) : ''}" placeholder="—" title="Aceita 3/10, 3 de 10, 10x" onchange="editar('${id}','parcela',this.value)">${pinfo}</div>
@@ -1373,7 +1610,7 @@
       renderTabela();
       renderChartGastos(cats);
       gerarInsightsGastos(totalGasto, lista);
-      document.getElementById('m-pl').innerText = brl(soma(calcAtivos(), l => l.val) - dividaRestante(lista));
+      renderPatrimonio(); renderBannerPuxar();
       renderQuitacao(lista); renderReserva(totalGasto, livre);
     }
 
@@ -1472,8 +1709,10 @@
         valor_pago: 0, categoria: document.getElementById('c-cat').value, venc: parseInt(document.getElementById('c-venc').value) || '',
         parcela: p ? p.atual + '-' + p.total : '-',
         etiquetas: [...new Set(document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean))],
-        status: 'Pendente'
+        status: 'Pendente',
+        estate: document.getElementById('c-estate').checked
       };
+      if (document.getElementById('c-unico').checked && !isUnico(item)) item.etiquetas.push('único');
       bancoMensal[chaveAtual()].push(item);
       if (replicar) posteriores().forEach(o => { const c = deslocar(item, o.idx - idxAtual()); if (c) bancoMensal[o.k].push(c); });
       salvarAutomatico(); e.target.reset(); document.getElementById('c-dica').textContent = ''; renderizarDashboard();
@@ -1504,6 +1743,178 @@
       const it = achar(idBaixaAtual);
       if (it && !isNaN(valorPago)) { it.status = 'Pago'; it.valor_pago = valorPago; }
       salvarAutomatico(); fecharModal(); renderizarDashboard();
+    }
+
+    /* =====================================================================
+       v3 — UTILIDADES, CONTAS (Única / Estate / copiar mês) E PATRIMÔNIO
+       ===================================================================== */
+    const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const isUnico = i => (i.etiquetas || []).some(t => norm(t) === 'unico');
+    const isEstate = i => i.estate === true;
+    const nomeMes = (k, curto) => { const n = NORM_MESES[((k % 12) + 12) % 12]; const t = n.charAt(0) + n.slice(1).toLowerCase(); return curto ? t.slice(0, 3) : t; };
+
+    function toast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.classList.add('on');
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3600);
+    }
+
+    /* Garante campos novos em dados antigos (sem apagar nada). Retorna true se alterou. */
+    function normalizarDados() {
+      let mudou = false;
+      Object.values(bancoMensal).forEach(l => (l || []).forEach(i => {
+        if (i.estate === undefined && /sperta/i.test(i.nome || '')) { i.estate = true; mudou = true; }
+      }));
+      if (!metas || typeof metas !== 'object') metas = {};
+      if (!metas.alvos) metas.alvos = { 'FII': 40, 'Ação': 20, 'ETF': 0, 'Renda Fixa': 40 };
+      if (!metas.estateBase) metas.estateBase = {};
+      if (!metas.ignoraPuxar) metas.ignoraPuxar = {};
+      return mudou;
+    }
+
+    /* ---- Conta única: não é copiada para o mês seguinte ---- */
+    function toggleUnico(id) {
+      const it = achar(id); if (!it) return;
+      if (isUnico(it)) {
+        it.etiquetas = (it.etiquetas || []).filter(t => norm(t) !== 'unico');
+        toast('"' + it.nome + '" volta a se repetir nos próximos meses.');
+      } else {
+        const fut = posteriores().map(o => ({ o, x: irmao(bancoMensal[o.k], it, it.nome) })).filter(z => z.x && z.x.status !== 'Pago');
+        if (fut.length && !confirm(`Marcar "${it.nome}" como única remove ${fut.length} cópia(s) pendente(s) nos meses seguintes. Continuar?`)) return;
+        fut.forEach(z => { bancoMensal[z.o.k] = bancoMensal[z.o.k].filter(y => y !== z.x); });
+        it.etiquetas = [...(it.etiquetas || []), 'único'];
+        toast('"' + it.nome + '" é única: não será copiada para o mês seguinte.');
+      }
+      salvarAutomatico(); renderizarDashboard();
+    }
+
+    /* ---- Estate: a flag vale para a conta em todos os meses ---- */
+    function toggleEstate(id) {
+      const it = achar(id); if (!it) return;
+      const novo = !isEstate(it);
+      Object.values(bancoMensal).forEach(l => (l || []).forEach(x => {
+        if (x === it || (it.serie && x.serie === it.serie) || (!it.serie && !x.serie && norm(x.nome) === norm(it.nome))) x.estate = novo;
+      }));
+      toast(novo ? '"' + it.nome + '" agora conta como investimento em bem (Estate).' : '"' + it.nome + '" deixou de ser Estate.');
+      salvarAutomatico(); renderizarDashboard();
+    }
+
+    /* ---- Copiar do mês anterior ---- */
+    function itensParaPuxar(aplicar) {
+      const cur = idxAtual();
+      let prevIdx = null, prev = null;
+      for (let d = 1; d <= 60; d++) {
+        const k = cur - d, l = bancoMensal[getChaveMes(((k % 12) + 12) % 12, Math.floor(k / 12))];
+        if (l) { prevIdx = k; prev = l; break; }
+      }
+      if (!prev) return { itens: [], prevIdx: null };
+      const atual = bancoMensal[chaveAtual()] || [], itens = [];
+      prev.forEach(i => {
+        if (aplicar && !i.serie) i.serie = uid();
+        const c = deslocar(i, cur - prevIdx); if (!c) return;
+        const ja = atual.find(x => (x.serie && x.serie === i.serie) || norm(x.nome) === norm(i.nome));
+        if (!ja) itens.push(c);
+      });
+      return { itens, prevIdx };
+    }
+
+    function puxarDoMesAnterior() {
+      inicializarMesSeNecessario(mesIdxAtual, anoAtual);
+      const { itens, prevIdx } = itensParaPuxar(true);
+      if (prevIdx === null) return toast('Não encontrei um mês anterior com contas para copiar.');
+      if (!itens.length) return toast('Nada novo para trazer: este mês já tem tudo do mês anterior (únicas e parcelas quitadas ficam de fora).');
+      bancoMensal[chaveAtual()].push(...itens);
+      delete metas.ignoraPuxar[chaveAtual()];
+      salvarAutomatico(); renderizarDashboard();
+      toast(`${itens.length} conta(s) trazida(s) de ${nomeMes(prevIdx)}, com as parcelas já atualizadas.`);
+    }
+
+    function ignorarPuxar() { metas.ignoraPuxar[chaveAtual()] = true; salvarAutomatico(); renderBannerPuxar(); }
+
+    function renderBannerPuxar() {
+      const el = document.getElementById('puxar-banner'); if (!el) return;
+      const { itens, prevIdx } = itensParaPuxar(false);
+      if ((metas.ignoraPuxar || {})[chaveAtual()] || !itens.length) { el.innerHTML = ''; return; }
+      const nomes = itens.slice(0, 4).map(i => esc(i.nome)).join(', ') + (itens.length > 4 ? ` e mais ${itens.length - 4}` : '');
+      el.innerHTML = `<div class="banner-puxar"><span>↻ <b>${itens.length}</b> conta(s) de ${nomeMes(prevIdx)} ainda não estão neste mês: ${nomes}.</span><span class="sp"></span><button class="btn-action" onclick="puxarDoMesAnterior()">Trazer agora</button><button class="btn-action btn-secondary" onclick="ignorarPuxar()">Ignorar</button></div>`;
+    }
+
+    /* ---- Estate: soma das parcelas pagas como investimento em bem ---- */
+    let _bens = [];
+    function calcEstate() {
+      const g = {};
+      Object.entries(bancoMensal).forEach(([k, l]) => {
+        const [m, a] = k.split('_').map(Number), idx = a * 12 + m;
+        (l || []).forEach(i => {
+          if (!isEstate(i)) return;
+          const key = i.serie || 'n:' + norm(i.nome);
+          const o = g[key] || (g[key] = { key, nome: i.nome, pagas: 0, pago: 0, ultIdx: -1, priIdx: 1e9 });
+          if (idx >= o.ultIdx) { o.ultIdx = idx; o.nome = i.nome; o.ult = i; }
+          if (idx <= o.priIdx) { o.priIdx = idx; o.pri = i; }
+          if (i.status === 'Pago') { o.pagas++; o.pago += parseFloat(i.valor_pago) || parseFloat(i.valor) || 0; }
+        });
+      });
+      const base = metas.estateBase || {};
+      const bens = Object.values(g).map(o => {
+        const v = parseFloat(o.ult.valor) || 0, p = parseParcela(o.ult.parcela), pp = parseParcela(o.pri.parcela);
+        const rest = p ? (p.total - p.atual) + (o.ult.status === 'Pago' ? 0 : 1) : 0;
+        const sug = pp && pp.atual > 1 ? (pp.atual - 1) * (parseFloat(o.pri.valor) || 0) : 0;
+        const b = parseFloat(base[o.key]) || 0;
+        return { key: o.key, nome: o.nome, pagas: o.pagas, pago: o.pago, base: b, total: o.pago + b, rest, restValor: rest * v, sug, temParc: !!p };
+      }).sort((a, b) => b.total - a.total);
+      _bens = bens;
+      return { bens, totalPago: bens.reduce((s, b) => s + b.total, 0), restante: bens.reduce((s, b) => s + b.restValor, 0) };
+    }
+
+    function setEstateBase(i, v) {
+      const b = _bens[i]; if (!b) return;
+      const n = parseFloat(String(v).replace(',', '.'));
+      if (n > 0) metas.estateBase[b.key] = n; else delete metas.estateBase[b.key];
+      salvarAutomatico(); renderPatrimonio();
+    }
+
+    function calcPL() {
+      const L = calcAtivos(), fin = L.reduce((s, l) => s + l.val, 0), E = calcEstate();
+      const divida = dividaRestante(bancoMensal[chaveAtual()] || [], false);
+      return { fin, E, bens: E.totalPago, divida, pl: fin + E.totalPago - divida };
+    }
+
+    function htmlPL(P) {
+      const bruto = P.fin + P.bens, pf = bruto > 0 ? P.fin / bruto * 100 : 0, pb = bruto > 0 ? P.bens / bruto * 100 : 0;
+      let h = `<div class="pl-top">
+        <div><div class="pl-lbl">Patrimônio líquido</div><div class="pl-val ${P.pl < 0 ? 'neg' : ''}">${brl(P.pl)}</div></div>
+        <div class="pl-bar"><div class="seg"><i style="background:#c5a059;width:${pf.toFixed(1)}%"></i><i style="background:#059669;width:${pb.toFixed(1)}%"></i></div>
+          <div class="seg-legend"><span><i style="background:#c5a059"></i>Investimentos<b>${brl(P.fin)}</b></span><span><i style="background:#059669"></i>Bens (Estate)<b>${brl(P.bens)}</b></span></div></div>
+      </div>
+      <div class="pl-rows">
+        <div class="hl"><span><b>Investimentos financeiros</b><small>carteira a valor de mercado</small></span><b class="pos">+ ${brl(P.fin)}</b></div>
+        <div class="hl"><span><b>Investimento em bens (Estate)</b><small>parcelas pagas das contas marcadas como Estate</small></span><b class="pos">+ ${brl(P.bens)}</b></div>
+        <div class="hl"><span><b>Dívidas parceladas</b><small>parcelas futuras das contas que não são Estate</small></span><b class="neg">− ${brl(P.divida)}</b></div>
+        <div class="hl tot"><span><b>Patrimônio líquido</b></span><b>${brl(P.pl)}</b></div>
+      </div>`;
+      if (P.E.bens.length && P.E.restante > 0) h += `<div class="nota" style="text-align:left">Saldo ainda a pagar dos bens: <b>${brl(P.E.restante)}</b>. Ele não é descontado, porque o bem entra no patrimônio só pelo que já foi pago.</div>`;
+      if (!P.E.bens.length) return h + `<div class="pl-empty">Nenhuma conta marcada como <b>Estate</b>. Em Contas a Pagar, clique em <b>🏠 Estate</b> na conta do bem (por exemplo, a Sperta): as parcelas pagas passam a somar aqui como investimento em bem.</div>`;
+      h += '<div class="bens">' + P.E.bens.map((b, k) => {
+        const prev = b.total + b.restValor, pc = prev > 0 ? b.total / prev * 100 : 100;
+        const sug = b.sug > 0 && !(b.base > 0) ? `<button class="sync-out" onclick="setEstateBase(${k},${b.sug.toFixed(2)})">Usar ${brl(b.sug)} (parcelas anteriores à 1ª registrada)</button>` : '';
+        return `<div class="bem">
+          <div class="bem-top"><b>🏠 ${esc(b.nome)}</b><span>${brl(b.total)}</span></div>
+          <div class="pbar" style="width:100%;height:8px;margin:10px 0 8px"><i style="width:${pc.toFixed(1)}%"></i></div>
+          <div class="bem-sub">${b.pagas} parcela(s) paga(s) = ${brl(b.pago)}${b.base > 0 ? ' + ' + brl(b.base) + ' pagos fora do app' : ''}${b.temParc ? ` · faltam ${b.rest} (${brl(b.restValor)})` : ' · sem parcelas definidas'}</div>
+          <div class="bem-base"><label>Já pago fora do app (entrada, parcelas antigas)<input type="number" step="0.01" min="0" value="${b.base || ''}" placeholder="0,00" onchange="setEstateBase(${k},this.value)"></label>${sug}</div>
+        </div>`;
+      }).join('') + '</div>';
+      return h;
+    }
+
+    function renderPatrimonio() {
+      const P = calcPL();
+      const mpl = document.getElementById('m-pl'), me = document.getElementById('m-estate');
+      if (mpl) { mpl.innerText = brl(P.pl); mpl.className = P.pl < 0 ? 'neg' : ''; }
+      if (me) me.innerText = brl(P.bens);
+      const h = htmlPL(P), e1 = document.getElementById('pl-out'), e2 = document.getElementById('st-pl-out');
+      if (e1) e1.innerHTML = h;
+      if (e2) e2.innerHTML = h;
     }
 
     /* STATE PRO: RENDIMENTO CDB, COTAÇÃO BRAPI E MÚLTIPLOS ATIVOS */
@@ -1611,227 +2022,411 @@
       if (!L.length || pat <= 0) return { score: null, it: [{ n: 'warn', t: 'Cadastre ativos para o agente analisar a carteira.' }] };
       const it = []; let score = 100;
       const add = (n, t, pen = 0) => { it.push({ n, t }); score -= pen; };
-      
-      const patRV = soma(L.filter(l => l.classe !== 'Renda Fixa'), l => l.val);
-      const patFII = soma(L.filter(l => l.classe === 'FII'), l => l.val);
-      const patAcao = soma(L.filter(l => l.classe === 'Ação'), l => l.val);
-      const patRF = soma(L.filter(l => l.classe === 'Renda Fixa'), l => l.val);
+      const cl = c => soma(L.filter(l => l.classe === c), l => l.val);
+      const patRF = cl('Renda Fixa'), patFII = cl('FII'), patAcao = cl('Ação'), patRV = pat - patRF;
 
-      if (patRF > 0) {
-        add('ok', `Proteção e liquidez: <strong>${brl(patRF)} (${pct(patRF / pat * 100, 0)})</strong> alocados em Renda Fixa / CDBs.`);
-      }
+      if (patRF > 0) add('ok', `Proteção e liquidez: <strong>${brl(patRF)} (${pct(patRF / pat * 100, 0)})</strong> alocados em Renda Fixa / CDBs.`);
+      else add('warn', 'Nenhum valor em Renda Fixa. Uma parte da carteira em liquidez diária protege você de ter que vender na baixa.', 5);
 
       if (patRV > 0) {
-        const pFII = (patFII / pat) * 100;
-        const pAcao = (patAcao / pat) * 100;
+        const pFII = patFII / pat * 100, pAcao = patAcao / pat * 100;
         add('ok', `Exposição em Renda Variável: <strong>${pct(pFII, 0)} em FIIs</strong> e <strong>${pct(pAcao, 0)} em Ações</strong>.`);
         if (pFII > 60) add('warn', `Foco elevado em Fundos Imobiliários (${pct(pFII, 0)} da carteira). Considere diversificar em Ações perenes.`, 4);
       }
 
       const ord = [...L].sort((a, b) => b.val - a.val), top = ord[0], pt = top.val / pat * 100;
-      if (pt > 40) add('bad', `<b>${esc(top.a.codigo)}</b> concentra <b>${pct(pt, 0)}</b> do patrimônio total. Risco alto de volatilidade concentrada.`, 16);
+      if (L.length === 1) add('bad', `Toda a carteira está em <b>${esc(top.a.codigo)}</b>. Diversificar é a forma mais barata de reduzir risco.`, 16);
+      else if (pt > 40) add('bad', `<b>${esc(top.a.codigo)}</b> concentra <b>${pct(pt, 0)}</b> do patrimônio total. Risco alto de volatilidade concentrada.`, 16);
       else add('ok', `Concentração equilibrada: maior ativo (<b>${esc(top.a.codigo)}</b>) representa ${pct(pt, 0)} do total.`);
+
+      if (L.length < 5 && L.length > 1) add('warn', `Carteira com ${L.length} ativos. Com poucos papéis, um único evento pesa muito no resultado.`, 4);
+
+      const porC = {}; L.forEach(l => { porC[l.corr] = (porC[l.corr] || 0) + l.val; });
+      const topC = Object.entries(porC).sort((a, b) => b[1] - a[1])[0];
+      if (L.length >= 3 && topC && topC[1] / pat > 0.7) add('warn', `<b>${pct(topC[1] / pat * 100, 0)}</b> do patrimônio está custodiado em <b>${esc(topC[0])}</b>. Distribuir entre instituições reduz o risco operacional.`, 3);
 
       const prov = soma(L, l => l.prov), yAA = prov * 12 / pat * 100, vsCdi = yAA / cdiAA * 100;
       add('ok', `Rendimento passivo estimado de <b>${brl(prov)}/mês</b> (${pct(yAA)} a.a. / ${pct(vsCdi, 0)} do CDI).`);
+      if (vsCdi < 85) add('warn', `O rendimento projetado está em ${pct(vsCdi, 0)} do CDI. Pode compensar em valorização, mas vale revisar os ativos que menos rendem.`, 4);
+
+      const lista = bancoMensal[chaveAtual()] || [], desp = soma(lista, i => parseFloat(i.valor) || 0);
+      if (desp > 0) { const cob = prov / desp * 100; add('ok', `A renda passiva cobre <b>${pct(cob, 0)}</b> das contas do mês (${brl(desp)}).${cob < 100 ? ' A meta de independência é chegar a 100%.' : ' Independência de caixa atingida.'}`); }
+
+      const queda = L.filter(l => !l.semCot && l.pnlP < -15);
+      if (queda.length) add('warn', `Ativos com queda acima de 15% sobre o custo: <b>${queda.map(l => esc(l.a.codigo) + ' (' + sgn(l.pnlP) + ')').join(', ')}</b>.`, 3);
+
+      const pvv = L.filter(l => l.classe === 'FII' && parseFloat(l.a.vp) > 0).map(l => ({ c: l.a.codigo, x: l.c / parseFloat(l.a.vp) }));
+      const agio = pvv.filter(p => p.x > 1.1), desc = pvv.filter(p => p.x < 0.9);
+      if (agio.length) add('warn', `FIIs negociados com ágio (P/VP acima de 1,10): <b>${agio.map(p => esc(p.c) + ' ' + p.x.toFixed(2).replace('.', ',')).join(', ')}</b>.`, 2);
+      if (desc.length) add('ok', `FIIs com desconto sobre o valor patrimonial: <b>${desc.map(p => esc(p.c) + ' ' + p.x.toFixed(2).replace('.', ',')).join(', ')}</b>.`);
+
+      const est = L.filter(l => l.est);
+      if (est.length) add('warn', `${est.length} ativo(s) com rendimento apenas estimado (${est.slice(0, 4).map(l => esc(l.a.codigo)).join(', ')}). Lance os proventos reais para o agente usar a média verdadeira.`);
+
+      const al = metas.alvos || {}, somaAl = soma(['FII', 'Ação', 'ETF', 'Renda Fixa'], c => al[c] || 0);
+      if (Math.abs(somaAl - 100) < 0.5) {
+        const dr = ['FII', 'Ação', 'ETF', 'Renda Fixa'].map(c => ({ c, d: (al[c] || 0) - cl(c) / pat * 100 })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+        if (Math.abs(dr.d) > 10) add('warn', `${dr.c} está <b>${pct(Math.abs(dr.d), 0)}</b> ${dr.d > 0 ? 'abaixo' : 'acima'} do alvo. Veja o aporte sugerido na aba Metas.`, 3);
+      }
 
       score = Math.max(0, Math.min(100, Math.round(score)));
       const ordem = { bad: 0, warn: 1, ok: 2 };
       return { score, it: it.sort((a, b) => ordem[a.n] - ordem[b.n]) };
     }
 
-    function renderizarState() {
-      const L = calcAtivos();
-      const patTotal = soma(L, l => l.val), invTotal = soma(L, l => l.inv), divTotal = soma(L, l => l.prov);
-      const totalRF = soma(L.filter(l => l.classe === 'Renda Fixa'), l => l.val), totalRV = patTotal - totalRF;
-      const provAcum = soma(L, l => l.q * soma(l.a.provs || [], x => x.v));
-      const hasCot = L.some(l => !l.semCot);
+    /* =====================================================================
+       v3 — STATE: INVESTIMENTOS (sub-abas, KPIs, posições expansíveis)
+       ===================================================================== */
+    const SUBS = [['geral', 'Visão geral'], ['carteira', 'Carteira'], ['proventos', 'Proventos'], ['metas', 'Metas e simulador'], ['patrimonio', 'Patrimônio']];
+    let stSub = localStorage.getItem('gd_state_sub') || 'geral';
+    let stRange = parseInt(localStorage.getItem('gd_state_range') || '90');
+    let posVista = localStorage.getItem('gd_pos_vista') || 'cards';
+    let posFiltro = { busca: '', classe: 'todas', ordem: 'valor' };
+    const posAbertos = new Set();
+    let histTodos = false;
+    const CH = {};
+    const $id = id => document.getElementById(id);
+    const tickBrl = v => 'R$ ' + (Math.abs(v) >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : v);
+    const tipBrl = { callbacks: { label: c => ' ' + (c.dataset.label ? c.dataset.label + ': ' : (c.label ? c.label + ': ' : '')) + brl(typeof c.parsed === 'number' ? c.parsed : c.parsed.y) } };
 
-      document.getElementById('tabela-ativos').innerHTML = L.length ? L.map(l => `<tr>
+    function mkChart(id, cfg) {
+      if (CH[id]) { try { CH[id].destroy(); } catch (e) {} delete CH[id]; }
+      const el = $id(id); if (!el || typeof Chart === 'undefined') return null;
+      if (!mkChart._d) { Chart.defaults.font.family = 'Manrope'; Chart.defaults.color = '#64748b'; mkChart._d = true; }
+      CH[id] = new Chart(el.getContext('2d'), cfg); return CH[id];
+    }
+
+    function spark(v, cor) {
+      if (!v || v.length < 2) return '';
+      const w = 160, h = 30, mn = Math.min(...v), mx = Math.max(...v), r = (mx - mn) || 1;
+      const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 3 - (x - mn) / r * (h - 6)).toFixed(1)}`).join(' ');
+      return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${cor || '#c5a059'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    }
+    const kpi = (lbl, val, sub, cls, extra) => `<div class="kpi"><span>${lbl}</span><b class="${cls || ''}">${val}</b><small>${sub || ''}</small>${extra || ''}</div>`;
+    const badgeClasse = c => c === 'FII' ? 'badge-fii' : (c === 'Renda Fixa' ? 'badge-rf' : (c === 'ETF' ? 'badge-etf' : 'badge-acao'));
+
+    function mudarSub(s) { stSub = s; localStorage.setItem('gd_state_sub', s); renderizarState(); }
+    function setRange(n) { stRange = n; localStorage.setItem('gd_state_range', String(n)); renderizarState(); }
+    function setVista(v) { posVista = v; localStorage.setItem('gd_pos_vista', v); renderCarteira(); }
+    function togglePos(id) { posAbertos.has(id) ? posAbertos.delete(id) : posAbertos.add(id); renderCarteira(); }
+    function setSim(k, v) {
+      const n = parseFloat(String(v).replace(',', '.'));
+      if (isNaN(n) || n < 0) delete metas[k]; else metas[k] = n;
+      salvarAutomatico(); renderizarState();
+    }
+
+    function modeloState() {
+      const L = calcAtivos();
+      const pat = soma(L, l => l.val), inv = soma(L, l => l.inv), prov = soma(L, l => l.prov);
+      const totalRF = soma(L.filter(l => l.classe === 'Renda Fixa'), l => l.val);
+      const provAcum = soma(L, l => l.q * soma(l.a.provs || [], x => x.v));
+      const desp = soma(bancoMensal[chaveAtual()] || [], i => parseFloat(i.valor) || 0);
+      return { L, pat, inv, prov, totalRF, totalRV: pat - totalRF, provAcum, desp };
+    }
+
+    function provPorMes(L) {
+      const porMes = {};
+      L.forEach(l => (l.a.provs || []).forEach(p => { porMes[p.m] = (porMes[p.m] || 0) + p.v * l.q; }));
+      return { porMes, meses: Object.keys(porMes).sort() };
+    }
+
+    function renderizarState() {
+      if (!SUBS.some(s => s[0] === stSub)) stSub = 'geral';
+      Object.keys(CH).forEach(k => { try { CH[k].destroy(); } catch (e) {} delete CH[k]; });
+      const M = modeloState();
+      $id('st-subnav').innerHTML = SUBS.map(([k, n]) => `<button class="${k === stSub ? 'on' : ''}" onclick="mudarSub('${k}')">${n}</button>`).join('');
+      document.querySelectorAll('#aba-state .st-panel').forEach(p => p.classList.toggle('on', p.dataset.sub === stSub));
+      const cdi = $id('st-cdi'); if (cdi && document.activeElement !== cdi) cdi.value = cdiAA;
+      const tk = $id('st-token'); if (tk && document.activeElement !== tk) tk.value = brapiToken;
+      $id('dl-corr').innerHTML = CORRETORAS.map(c => `<option value="${c}">`).join('');
+      const ts = parseInt(localStorage.getItem('gd_cot_ts') || '0');
+      $id('st-cot-ts').textContent = ts ? 'Última atualização de cotações: ' + new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Cotações ainda não atualizadas neste aparelho.';
+      if (stSub === 'geral') renderGeral(M);
+      if (stSub === 'carteira') renderCarteira(M);
+      if (stSub === 'proventos') renderProventos(M);
+      if (stSub === 'metas') renderMetasState(M);
+      renderPatrimonio();
+    }
+
+    /* ---------------- VISÃO GERAL ---------------- */
+    function renderGeral(M) {
+      const { L, pat, inv, prov, totalRF, totalRV, provAcum, desp } = M;
+      $id('st-patrimonio').innerText = brl(pat);
+      $id('st-dividendos').innerText = brl(prov);
+      $id('st-anual').innerText = brl(prov * 12);
+      $id('st-yield').innerText = (pat > 0 ? prov / pat * 100 : 0).toFixed(2) + '%';
+      $id('st-rv').innerText = brl(totalRV);
+      $id('st-rf').innerText = brl(totalRF);
+      const elV = $id('st-val'), elR = $id('st-ret');
+      elV.innerText = brl(pat - inv); elV.className = sinal(pat - inv);
+      const ret = inv > 0 ? (pat + provAcum - inv) / inv * 100 : 0;
+      elR.innerText = sgn(ret); elR.className = sinal(ret);
+
+      const porClasse = {};
+      L.forEach(l => { porClasse[l.classe] = (porClasse[l.classe] || 0) + l.prov; });
+      $id('st-classes').innerHTML = Object.entries(porClasse).sort((a, b) => b[1] - a[1])
+        .map(([c, v]) => `<span class="chip"><i style="background:${CLASSE_COR[c] || '#94a3b8'}"></i>${esc(c)}<span><b>${brl(v)}</b>/mês</span></span>`).join('');
+      renderRota();
+
+      /* KPIs analíticos */
+      const { porMes, meses } = provPorMes(L), ult12 = meses.slice(-12), tot12 = soma(ult12, m => porMes[m]);
+      const cob = desp > 0 ? prov / desp * 100 : 0, yAA = pat > 0 ? prov * 12 / pat * 100 : 0, yoc = inv > 0 ? prov * 12 / inv * 100 : 0;
+      const hhi = pat > 0 ? soma(L, l => Math.pow(l.val / pat * 100, 2)) : 0, top = [...L].sort((a, b) => b.val - a.val)[0];
+      const ncls = new Set(L.map(l => l.classe)).size;
+      $id('st-kpis').innerHTML = [
+        kpi('Yield projetado', pct(yAA) + ' a.a.', `${pct(yAA / cdiAA * 100, 0)} do CDI de ${pct(cdiAA)} · ${pct(yoc)} sobre o custo`),
+        kpi('Proventos em 12 meses', brl(tot12), ult12.length ? `média de ${brl(tot12 / ult12.length)} em ${ult12.length} mês(es) lançado(s)` : 'Nenhum provento lançado ainda', '', spark(ult12.map(m => porMes[m]))),
+        kpi('Cobertura das contas do mês', pct(cob, 0), desp > 0 ? `${brl(prov)}/mês de renda passiva para ${brl(desp)} em contas` : 'Sem contas neste mês', cob >= 100 ? 'pos' : ''),
+        kpi('Maior posição', top && pat > 0 ? pct(top.val / pat * 100, 0) : '–', top ? `${esc(top.a.codigo)} · ${brl(top.val)}` : 'Sem ativos'),
+        kpi('Diversificação', `${L.length} ativo(s)`, `${ncls} classe(s) · concentração ${hhi < 1500 ? 'baixa' : hhi < 2500 ? 'moderada' : 'alta'} (HHI ${Math.round(hhi)})`)
+      ].join('');
+
+      /* Parecer */
+      const r = analisar(L), sc = $id('st-score');
+      const cor = r.score === null ? '#94a3b8' : r.score >= 85 ? '#059669' : r.score >= 70 ? '#c5a059' : r.score >= 50 ? '#d97706' : '#dc2626';
+      sc.style.setProperty('--p', r.score || 0); sc.style.setProperty('--sc', cor);
+      $id('st-nota').innerText = r.score === null ? '–' : r.score;
+      $id('st-grau').innerText = r.score === null ? 'sem dados' : r.score >= 85 ? 'Sólida' : r.score >= 70 ? 'Saudável' : r.score >= 50 ? 'Atenção' : 'Frágil';
+      const insH = x => `<div class="ins ${x.n}"><i></i><div>${x.t}</div></div>`;
+      $id('state-insights').innerHTML = r.it.slice(0, 5).map(insH).join('') + (r.it.length > 5 ? `<details class="ins-more"><summary>Ver mais ${r.it.length - 5} ponto(s) da análise</summary>${r.it.slice(5).map(insH).join('')}</details>` : '');
+
+      /* Evolução patrimonial */
+      $id('evo-range').innerHTML = [[30, '30 dias'], [90, '90 dias'], [365, '1 ano'], [0, 'Tudo']].map(([n, t]) => `<button class="${stRange === n ? 'on' : ''}" onclick="setRange(${n})">${t}</button>`).join('');
+      const lim = new Date(); lim.setDate(lim.getDate() - stRange);
+      let sn = stRange > 0 ? snaps.filter(s => s.d >= lim.toISOString().slice(0, 10)) : snaps.slice();
+      if (!sn.length) sn = snaps.slice(-1);
+      $id('st-evo-vazio').style.display = sn.length ? 'none' : 'block';
+      $id('chartEvo').parentElement.style.display = sn.length ? 'block' : 'none';
+      if (sn.length >= 2) {
+        const a = sn[0], b = sn[sn.length - 1], dv = b.val - a.val, di = b.inv - a.inv, liq = dv - di;
+        $id('evo-stats').innerHTML = `<div><span>Variação do valor</span><b class="${sinal(dv)}">${brl(dv)} <small>${a.val > 0 ? sgn(dv / a.val * 100) : ''}</small></b></div><div><span>Aportes no período (custo)</span><b>${brl(di)}</b></div><div><span>Valorização sem aportes</span><b class="${sinal(liq)}">${brl(liq)}</b></div>`;
+      } else $id('evo-stats').innerHTML = sn.length ? '<div><span>Só há 1 fechamento registrado. A comparação aparece a partir do segundo dia.</span></div>' : '';
+      if (sn.length) {
+        const ctx = $id('chartEvo').getContext('2d'), g = ctx.createLinearGradient(0, 0, 0, 240);
+        g.addColorStop(0, 'rgba(197,160,89,.28)'); g.addColorStop(1, 'rgba(197,160,89,0)');
+        mkChart('chartEvo', {
+          type: 'line',
+          data: { labels: sn.map(s => s.d.split('-').reverse().slice(0, 2).join('/')), datasets: [
+            { label: 'Valor de mercado', data: sn.map(s => s.val), borderColor: '#c5a059', backgroundColor: g, fill: true, tension: .35, borderWidth: 3, pointRadius: sn.length > 40 ? 0 : 3 },
+            { label: 'Custo investido', data: sn.map(s => s.inv), borderColor: '#0f172a', borderDash: [6, 4], borderWidth: 2, tension: .35, pointRadius: 0 }
+          ] },
+          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: tipBrl }, scales: { y: { ticks: { callback: tickBrl }, grid: { color: '#edf2f7' } }, x: { grid: { display: false } } } }
+        });
+      }
+
+      /* Alocação por classe (atual vs alvo) */
+      const cls = ['FII', 'Ação', 'ETF', 'Renda Fixa'], cur = {}, alvo = metas.alvos || {};
+      L.forEach(l => { cur[l.classe] = (cur[l.classe] || 0) + l.val; });
+      $id('st-aloc-lista').innerHTML = cls.filter(c => (cur[c] || 0) > 0 || (alvo[c] || 0) > 0).map(c => {
+        const at = pat > 0 ? (cur[c] || 0) / pat * 100 : 0;
+        return `<div class="rk"><div class="rk-top"><b>${c}</b><span class="rk-val">${brl(cur[c] || 0)}</span></div><div class="rk-bar t"><i style="width:${Math.min(100, at).toFixed(1)}%;background:${CLASSE_COR[c]}"></i>${alvo[c] > 0 ? `<u style="left:${Math.min(100, alvo[c])}%" title="alvo ${alvo[c]}%"></u>` : ''}</div><div class="rk-sub">${pct(at, 0)} atual${alvo[c] > 0 ? ` · alvo ${pct(alvo[c], 0)}` : ''}</div></div>`;
+      }).join('') || '<div class="vazio">Sem ativos cadastrados.</div>';
+      const cp = cls.filter(c => (cur[c] || 0) > 0);
+      mkChart('chartClasses', {
+        type: 'doughnut',
+        data: { labels: cp.length ? cp : ['Sem ativos'], datasets: [{ data: cp.length ? cp.map(c => +cur[c].toFixed(2)) : [1], backgroundColor: cp.length ? cp.map(c => CLASSE_COR[c]) : ['#e2e8f0'], borderWidth: 3, borderColor: '#fffdf8', hoverOffset: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { display: false }, tooltip: cp.length ? tipBrl : { enabled: false } } }
+      });
+
+      /* Corretoras e ranking */
+      const porC = {};
+      L.forEach(l => { const o = porC[l.corr] || (porC[l.corr] = { val: 0, prov: 0, n: 0 }); o.val += l.val; o.prov += l.prov; o.n++; });
+      $id('st-corretoras').innerHTML = L.length ? Object.entries(porC).sort((a, b) => b[1].val - a[1].val).map(([c, o], k) => `<div class="rk">
+          <div class="rk-top"><b>${esc(c)}</b><span class="rk-val">${brl(o.val)}</span></div>
+          <div class="rk-bar"><i style="width:${(pat > 0 ? o.val / pat * 100 : 0).toFixed(1)}%;background:${PALETA[k % PALETA.length]}"></i></div>
+          <div class="rk-sub">${pct(pat > 0 ? o.val / pat * 100 : 0, 0)} do patrimônio · ${o.n} ativo(s) · rende ${brl(o.prov)}/mês</div></div>`).join('') : '<div class="vazio">Sem ativos cadastrados.</div>';
+      const ordenado = [...L].sort((a, b) => b.prov - a.prov), maxProv = Math.max(...ordenado.map(l => l.prov), 0.01);
+      $id('st-ranking').innerHTML = ordenado.length ? ordenado.slice(0, 6).map((l, k) => {
+        const parte = prov > 0 ? l.prov / prov * 100 : 0;
+        return `<div class="rk">
+          <div class="rk-top"><b>${esc(l.a.codigo)}</b> <span style="font-size:.75rem;color:var(--text-muted);font-weight:700">[${esc(l.corr)}]</span><span class="badge ${badgeClasse(l.classe)}">${esc(l.classe)}</span><span class="rk-val">${brl(l.prov)}/mês</span></div>
+          <div class="rk-bar"><i style="width:${(l.prov / maxProv * 100).toFixed(1)}%;background:${PALETA[k % PALETA.length]}"></i></div>
+          <div class="rk-sub">${parte.toFixed(0)}% do rendimento total · ${pct(l.dyMensalLiquido, 2)} a.m. sobre ${brl(l.val)}</div></div>`;
+      }).join('') + (ordenado.length > 6 ? `<div class="nota">Mostrando os 6 maiores de ${ordenado.length}. A lista completa está na aba Carteira.</div>` : '') : '<div class="vazio">Sem ativos para exibir ranking.</div>';
+    }
+
+    /* ---------------- CARTEIRA ---------------- */
+    function detalhePos(l) {
+      const a = l.a, id = a.id, t = a.tipo, rf = l.classe === 'Renda Fixa';
+      const lblTaxa = (t === 'CDB' || t === 'LCI_LCA') ? '% do CDI' : t === 'TESOURO' ? '% ao ano' : 'DY estimado (% a.m.)';
+      const num = (lbl, campo, val) => `<label>${lbl}<input type="number" step="any" min="0" value="${esc(val === undefined || val === null ? '' : val)}" onchange="editarAtivo(${id},'${campo}',this.value)"></label>`;
+      const yoc = l.inv > 0 ? l.prov * 12 / l.inv * 100 : 0, provs = (a.provs || []).slice().sort((x, y) => x.m < y.m ? 1 : -1);
+      const vp = parseFloat(a.vp) > 0 ? parseFloat(a.vp) : 0;
+      return `<div class="det-stats">
+          <div>Custo investido<b>${brl(l.inv)}</b></div>
+          <div>Valor de mercado<b>${brl(l.val)}</b></div>
+          <div>Yield sobre o custo<b>${pct(yoc)} a.a.</b></div>
+          <div>${l.mp ? 'Média dos proventos' : 'Proventos'}<b>${l.mp ? brl(l.mp.avg) + '/cota' : 'sem lançamentos'}</b>${l.mp ? `<small style="font-weight:600">em ${l.mp.n} mês(es)</small>` : ''}</div>
+          ${vp ? `<div>P/VP<b>${(l.c / vp).toFixed(2).replace('.', ',')}</b></div>` : ''}
+        </div>
+        <div class="det-grid">
+          <label>Ticker / nome<input type="text" value="${esc(a.codigo)}" onchange="editarAtivo(${id},'codigo',this.value)"></label>
+          <label>Tipo<select onchange="editarAtivo(${id},'tipo',this.value)">${TIPOS.map(([k, n]) => `<option value="${k}" ${k === (TIPOS.some(x => x[0] === t) ? t : 'ACAO') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+          <label>Corretora<input type="text" list="dl-corr" value="${esc(l.corr === 'Sem corretora' ? '' : l.corr)}" placeholder="BTG, Íon, XP…" onchange="editarAtivo(${id},'corretora',this.value)"></label>
+          ${num(rf ? 'Quantidade (use 1)' : 'Quantidade / cotas', 'qtd', a.qtd)}
+          ${num(rf ? 'Valor aplicado (R$)' : 'Preço médio (R$)', 'preco', a.preco)}
+          <label>${rf ? 'Valor atual (R$)' : 'Cotação / fechamento (R$)'}<input type="number" step="0.01" min="0" value="${l.c.toFixed(2)}" onchange="editarAtivo(${id},'fechamento',this.value)"></label>
+          ${num(lblTaxa, 'taxa', a.taxa)}
+          ${rf ? '' : num('VP por cota (R$)', 'vp', a.vp)}
+        </div>
+        <div class="det-foot">
+          <div class="det-provs">${!rf ? (provs.length ? provs.slice(0, 5).map(p => `<div class="hl"><span>${mesBR(p.m)}</span><b>${brl(p.v)}/cota</b><button class="btn-del" title="Remover provento" onclick="excluirProvento(${id},'${p.m}')">${ICO_LIXO}</button></div>`).join('') : '<div class="nota" style="text-align:left;margin:0">Sem proventos lançados. Use a aba Proventos para registrar.</div>') : '<div class="nota" style="text-align:left;margin:0">O rendimento da renda fixa é calculado pela taxa informada e pelo CDI.</div>'}</div>
+          <button class="btn-action btn-secondary" onclick="excluirAtivo(${id})">Remover ativo</button>
+        </div>`;
+    }
+
+    function linhaPosicao(l, pat) {
+      const a = l.a, id = a.id, aberto = posAbertos.has(id), peso = pat > 0 ? l.val / pat * 100 : 0, cor = CLASSE_COR[l.classe] || '#94a3b8', rf = l.classe === 'Renda Fixa';
+      return `<div class="pos-item ${aberto ? 'open' : ''}">
+        <div class="pos-row" onclick="togglePos(${id})">
+          <div class="pos-name"><i style="background:${cor}"></i><div><b>${esc(a.codigo)}</b><small>${esc(l.classe)} · ${esc(l.corr)}</small></div></div>
+          <div class="pos-w"><div class="rk-bar"><i style="width:${Math.min(100, peso).toFixed(1)}%;background:${cor}"></i></div><small>${pct(peso, 1)} da carteira</small></div>
+          <div class="pos-num">${brl(l.val)}<small>${rf ? 'aplicado ' + brl(l.inv) : l.q + ' × ' + brl(l.c)}</small></div>
+          <div class="pos-num ${l.semCot ? '' : sinal(l.pnl)}">${brl(l.pnl)}<small>${sgn(l.pnlP)}</small></div>
+          <div class="pos-num gold">${brl(l.prov)}${l.est ? '<span class="badge badge-est">est.</span>' : ''}<small>${pct(l.dyMensalLiquido, 2)} a.m.</small></div>
+          <div class="pos-chev">▾</div>
+        </div>
+        ${aberto ? `<div class="pos-det">${detalhePos(l)}</div>` : ''}
+      </div>`;
+    }
+
+    function linhaTabela(l) {
+      const id = l.a.id;
+      return `<tr>
           <td>
-            <input class="ghost tk" value="${esc(l.a.codigo)}" title="Editar nome/ticker do ativo" onchange="editarAtivo(${l.a.id},'codigo',this.value)">
-            <select class="ghost tp badge ${l.classe === 'FII' ? 'badge-fii' : (l.classe === 'Renda Fixa' ? 'badge-rf' : (l.classe === 'ETF' ? 'badge-etf' : 'badge-acao'))}" title="Editar classe do ativo" onchange="editarAtivo(${l.a.id},'tipo',this.value)">${TIPOS.map(([k, n]) => `<option value="${k}" ${k === (TIPOS.some(t => t[0] === l.a.tipo) ? l.a.tipo : 'ACAO') ? 'selected' : ''}>${n}</option>`).join('')}</select>
+            <input class="ghost tk" value="${esc(l.a.codigo)}" title="Editar nome/ticker do ativo" onchange="editarAtivo(${id},'codigo',this.value)">
+            <select class="ghost tp badge ${badgeClasse(l.classe)}" title="Editar classe do ativo" onchange="editarAtivo(${id},'tipo',this.value)">${TIPOS.map(([k, n]) => `<option value="${k}" ${k === (TIPOS.some(t => t[0] === l.a.tipo) ? l.a.tipo : 'ACAO') ? 'selected' : ''}>${n}</option>`).join('')}</select>
           </td>
-          <td><input class="ghost" style="min-width:110px" list="dl-corr" value="${esc(l.corr)}" placeholder="—" onchange="editarAtivo(${l.a.id},'corretora',this.value)"></td>
-          <td class="num">${l.q}</td>
-          <td class="num">${brl(l.p)}</td>
-          <td class="num"><input class="ghost num" type="number" step="0.01" value="${l.c.toFixed(2)}" title="Última cotação de fechamento" onchange="editarAtivo(${l.a.id},'fechamento',this.value)"></td>
+          <td><input class="ghost" style="min-width:110px" list="dl-corr" value="${esc(l.corr)}" placeholder="—" onchange="editarAtivo(${id},'corretora',this.value)"></td>
+          <td class="num"><input class="ghost num" type="number" step="any" value="${l.q}" onchange="editarAtivo(${id},'qtd',this.value)"></td>
+          <td class="num"><input class="ghost num" type="number" step="0.01" value="${l.p.toFixed(2)}" onchange="editarAtivo(${id},'preco',this.value)"></td>
+          <td class="num"><input class="ghost num" type="number" step="0.01" value="${l.c.toFixed(2)}" title="Última cotação de fechamento" onchange="editarAtivo(${id},'fechamento',this.value)"></td>
           <td class="num">${brl(l.val)}</td>
           <td class="num ${l.semCot ? '' : sinal(l.pnl)}">${brl(l.pnl)}<br><small>${sgn(l.pnlP)}</small></td>
           <td class="num" style="color:var(--primary-gold-dark);font-weight:900;">${brl(l.prov)}${l.est ? '<span class="badge badge-est">est.</span>' : ''}</td>
           <td class="num">${pct(l.dyMensalLiquido, 2)} a.m.</td>
-          <td class="num"><input class="ghost num" type="number" step="0.01" value="${parseFloat(l.a.vp) > 0 ? l.a.vp : ''}" placeholder="VP" title="Valor patrimonial por cota (informe para ver o P/VP)" onchange="editarAtivo(${l.a.id},'vp',this.value)">${parseFloat(l.a.vp) > 0 ? '<br><small>P/VP ' + (l.c / parseFloat(l.a.vp)).toFixed(2).replace('.', ',') + '</small>' : ''}</td>
-          <td><button class="btn-del" title="Remover" onclick="excluirAtivo(${l.a.id})">${ICO_LIXO}</button></td>
-        </tr>`).join('') : '<tr><td colspan="11" class="vazio">Nenhum ativo cadastrado. Adicione o primeiro acima.</td></tr>';
+          <td class="num"><input class="ghost num" type="number" step="0.01" value="${parseFloat(l.a.vp) > 0 ? l.a.vp : ''}" placeholder="VP" title="Valor patrimonial por cota (informe para ver o P/VP)" onchange="editarAtivo(${id},'vp',this.value)">${parseFloat(l.a.vp) > 0 ? '<br><small>P/VP ' + (l.c / parseFloat(l.a.vp)).toFixed(2).replace('.', ',') + '</small>' : ''}</td>
+          <td><button class="btn-del" title="Remover" onclick="excluirAtivo(${id})">${ICO_LIXO}</button></td>
+        </tr>`;
+    }
 
-      document.getElementById('st-patrimonio').innerText = brl(patTotal);
-      document.getElementById('st-dividendos').innerText = brl(divTotal);
-      document.getElementById('st-anual').innerText = brl(divTotal * 12);
-      document.getElementById('st-yield').innerText = (patTotal > 0 ? divTotal / patTotal * 100 : 0).toFixed(2) + '%';
-      document.getElementById('st-rv').innerText = brl(totalRV);
-      document.getElementById('st-rf').innerText = brl(totalRF);
-      const elV = document.getElementById('st-val'), elR = document.getElementById('st-ret');
-      elV.innerText = brl(patTotal - invTotal); elV.className = sinal(patTotal - invTotal);
-      const ret = invTotal > 0 ? (patTotal + provAcum - invTotal) / invTotal * 100 : 0;
-      elR.innerText = sgn(ret); elR.className = sinal(ret);
-      document.getElementById('st-cdi').value = cdiAA;
-      document.getElementById('st-token').value = brapiToken;
-      document.getElementById('dl-corr').innerHTML = CORRETORAS.map(c => `<option value="${c}">`).join('');
-      
-      const sel = document.getElementById('pv-ativo'), atual = sel.value;
+    function renderCarteira(M) {
+      M = M || modeloState();
+      const { L, pat } = M, q = norm(posFiltro.busca);
+      const cnt = c => c === 'todas' ? L.length : L.filter(l => l.classe === c).length;
+      $id('pos-classes').innerHTML = ['todas', 'FII', 'Ação', 'ETF', 'Renda Fixa'].map(c => `<button class="${posFiltro.classe === c ? 'on' : ''}" onclick="posFiltro.classe='${c}';renderCarteira()">${c === 'todas' ? 'Todos' : c}<small>${cnt(c)}</small></button>`).join('');
+      $id('pos-vista').innerHTML = [['cards', 'Lista'], ['tabela', 'Tabela completa']].map(([k, n]) => `<button class="${posVista === k ? 'on' : ''}" onclick="setVista('${k}')">${n}</button>`).join('');
+      $id('pos-ordem').value = posFiltro.ordem;
+      const F = L.filter(l => (posFiltro.classe === 'todas' || l.classe === posFiltro.classe) && (!q || norm(l.a.codigo + ' ' + l.corr + ' ' + l.classe).includes(q)));
+      const ordF = { valor: (a, b) => b.val - a.val, rend: (a, b) => b.prov - a.prov, pnl: (a, b) => b.pnlP - a.pnlP, nome: (a, b) => String(a.a.codigo).localeCompare(String(b.a.codigo)) }[posFiltro.ordem];
+      if (ordF) F.sort(ordF);
+      const fv = soma(F, l => l.val), fi = soma(F, l => l.inv), fp = soma(F, l => l.prov);
+      $id('pos-resumo').innerHTML = [
+        kpi('Valor da seleção', brl(fv), `${pct(pat > 0 ? fv / pat * 100 : 0, 0)} da carteira · ${F.length} ativo(s)`),
+        kpi('Custo investido', brl(fi), 'Soma de quantidade × preço médio'),
+        kpi('Ganho de capital', brl(fv - fi), fi > 0 ? sgn((fv - fi) / fi * 100) + ' sobre o custo' : '–', sinal(fv - fi)),
+        kpi('Rendimento mensal', brl(fp), `${pct(fv > 0 ? fp / fv * 100 : 0, 2)} a.m. sobre o valor`)
+      ].join('');
+      const lista = $id('pos-lista-wrap'), tab = $id('pos-tab-wrap');
+      lista.style.display = posVista === 'cards' ? 'block' : 'none';
+      tab.style.display = posVista === 'tabela' ? 'block' : 'none';
+      if (posVista === 'cards') {
+        $id('pos-lista').innerHTML = F.length
+          ? '<div class="pos-head"><span>Ativo</span><span>Peso na carteira</span><span class="r">Valor de mercado</span><span class="r">Valorização</span><span class="r">Rendimento / mês</span><span></span></div>' + F.map(l => linhaPosicao(l, pat)).join('')
+          : '<div class="vazio">Nenhum ativo encontrado. Ajuste os filtros ou cadastre um ativo acima.</div>';
+      } else {
+        $id('tabela-ativos').innerHTML = F.length ? F.map(linhaTabela).join('') : '<tr><td colspan="11" class="vazio">Nenhum ativo encontrado.</td></tr>';
+      }
+    }
+
+    /* ---------------- PROVENTOS ---------------- */
+    function cvProv(vals) {
+      if (vals.length < 3) return null;
+      const m = vals.reduce((a, b) => a + b, 0) / vals.length; if (!m) return null;
+      return Math.sqrt(vals.reduce((s, x) => s + (x - m) * (x - m), 0) / vals.length) / m;
+    }
+
+    function renderProventos(M) {
+      const { L, prov, provAcum } = M;
+      const { porMes, meses } = provPorMes(L), ult = meses[meses.length - 1], ult12 = meses.slice(-12);
+      const media = ult12.length ? soma(ult12, m => porMes[m]) / ult12.length : 0;
+      const melhor = meses.reduce((b, m) => (!b || porMes[m] > porMes[b]) ? m : b, null);
+      const nLanc = soma(L, l => (l.a.provs || []).length), provRV = soma(L.filter(l => l.classe !== 'Renda Fixa'), l => l.prov);
+      $id('pv-kpis').innerHTML = [
+        kpi('Média mensal recebida', brl(media), ult12.length ? `nos últimos ${ult12.length} mês(es) lançado(s)` : 'Sem lançamentos', '', spark(ult12.map(m => porMes[m]))),
+        kpi('Último mês lançado', ult ? brl(porMes[ult]) : '–', ult ? mesBR(ult) + (media > 0 ? ' · ' + sgn((porMes[ult] / media - 1) * 100) + ' vs média' : '') : 'Sem lançamentos'),
+        kpi('Melhor mês', melhor ? brl(porMes[melhor]) : '–', melhor ? mesBR(melhor) : 'Sem lançamentos'),
+        kpi('Total recebido', brl(provAcum), `${nLanc} lançamento(s) de proventos`),
+        kpi('Real ÷ estimado', provRV > 0 && media > 0 ? pct(media / provRV * 100, 0) : '–', `média real contra ${brl(provRV)}/mês estimados em renda variável`)
+      ].join('');
+
+      /* Gráfico empilhado por ativo */
+      const tot = {}, por = {};
+      L.forEach(l => (l.a.provs || []).forEach(p => { const c = l.a.codigo, v = p.v * l.q; if (!por[c]) por[c] = {}; por[c][p.m] = (por[c][p.m] || 0) + v; tot[c] = (tot[c] || 0) + v; }));
+      const cods = Object.keys(tot).sort((a, b) => tot[b] - tot[a]), m12 = meses.slice(-12);
+      $id('st-mes-vazio').style.display = m12.length ? 'none' : 'block';
+      $id('chartMes').parentElement.style.display = m12.length ? 'block' : 'none';
+      if (m12.length) {
+        const ds = cods.slice(0, 6).map((c, k) => ({ label: c, data: m12.map(m => +((por[c][m] || 0).toFixed(2))), backgroundColor: PALETA[k % PALETA.length], borderRadius: 4 }));
+        if (cods.length > 6) ds.push({ label: 'Outros', data: m12.map(m => +(cods.slice(6).reduce((s, c) => s + (por[c][m] || 0), 0).toFixed(2))), backgroundColor: '#cbd5e1', borderRadius: 4 });
+        mkChart('chartMes', {
+          type: 'bar', data: { labels: m12.map(mesBR), datasets: ds },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { weight: '700', size: 11 } } }, tooltip: tipBrl }, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ticks: { callback: tickBrl }, grid: { color: '#edf2f7' } } } }
+        });
+      }
+      const ordenado = [...L].sort((a, b) => b.prov - a.prov), temDados = prov > 0;
+      mkChart('chartProventos', {
+        type: 'doughnut',
+        data: { labels: temDados ? ordenado.map(l => `${l.a.codigo} (${l.corr})`) : ['Sem rendimento'], datasets: [{ data: temDados ? ordenado.map(l => +l.prov.toFixed(2)) : [1], backgroundColor: temDados ? ordenado.map((_, k) => PALETA[k % PALETA.length]) : ['#e2e8f0'], borderWidth: 3, borderColor: '#fffdf8', hoverOffset: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'bottom', labels: { font: { weight: '700', size: 11 }, boxWidth: 10, padding: 14 } }, tooltip: temDados ? tipBrl : { enabled: false } } }
+      });
+
+      /* Formulário e histórico */
+      const sel = $id('pv-ativo'), atual = sel.value;
       sel.innerHTML = L.filter(l => l.classe !== 'Renda Fixa').map(l => `<option value="${l.a.id}">${esc(l.a.codigo)} — Custódia: ${esc(l.corr)}</option>`).join('') || '<option value="">Cadastre um FII/Ação</option>';
       if (atual) sel.value = atual;
+      if (!$id('pv-mes').value) $id('pv-mes').value = new Date().toISOString().slice(0, 7);
       atualizarInfoCorretoraProvento();
-
-      const porClasse = {};
-      L.forEach(l => { porClasse[l.classe] = (porClasse[l.classe] || 0) + l.prov; });
-      document.getElementById('st-classes').innerHTML = Object.entries(porClasse).sort((a, b) => b[1] - a[1])
-        .map(([c, v]) => `<span class="chip"><i style="background:${CLASSE_COR[c] || '#94a3b8'}"></i>${esc(c)}<span><b>${brl(v)}</b>/mês</span></span>`).join('');
-
-      const porC = {};
-      L.forEach(l => { const o = porC[l.corr] || (porC[l.corr] = { val: 0, prov: 0, n: 0 }); o.val += l.val; o.prov += l.prov; o.n++; });
-      document.getElementById('st-corretoras').innerHTML = L.length ? Object.entries(porC).sort((a, b) => b[1].val - a[1].val).map(([c, o], k) => `<div class="rk">
-          <div class="rk-top"><b>${esc(c)}</b><span class="rk-val">${brl(o.val)}</span></div>
-          <div class="rk-bar"><i style="width:${(patTotal > 0 ? o.val / patTotal * 100 : 0).toFixed(1)}%;background:${PALETA[k % PALETA.length]}"></i></div>
-          <div class="rk-sub">${pct(patTotal > 0 ? o.val / patTotal * 100 : 0, 0)} do patrimônio · ${o.n} ativo(s) · rende ${brl(o.prov)}/mês</div></div>`).join('') : '<div class="vazio">Sem ativos cadastrados.</div>';
-
-      const ordenado = [...L].sort((a, b) => b.prov - a.prov);
-      const maxProv = Math.max(...ordenado.map(l => l.prov), 0.01);
-      document.getElementById('st-ranking').innerHTML = ordenado.length ? ordenado.map((l, k) => {
-        const parte = divTotal > 0 ? l.prov / divTotal * 100 : 0;
-        return `<div class="rk">
-          <div class="rk-top"><b>${esc(l.a.codigo)}</b> <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">[${esc(l.corr)}]</span><span class="badge ${l.classe === 'FII' ? 'badge-fii' : (l.classe === 'Renda Fixa' ? 'badge-rf' : 'badge-pago')}">${esc(l.classe)}</span><span class="rk-val">${brl(l.prov)}/mês</span></div>
-          <div class="rk-bar"><i style="width:${(l.prov / maxProv * 100).toFixed(1)}%;background:${PALETA[k % PALETA.length]}"></i></div>
-          <div class="rk-sub">${parte.toFixed(0)}% do rendimento total · ${pct(l.dyMensalLiquido, 2)} a.m. sobre ${brl(l.val)}</div>
-        </div>`;
-      }).join('') : '<div class="vazio">Sem ativos para exibir ranking.</div>';
-
       const lanc = [];
-      ativos.forEach(a => {
-        const corrNome = formatarCorretora(a.corretora);
-        (a.provs || []).forEach(p => lanc.push({ id: a.id, cod: a.codigo, corr: corrNome, m: p.m, v: p.v, q: parseFloat(a.qtd) || 0 }));
-      });
+      ativos.forEach(a => { const cn = formatarCorretora(a.corretora); (a.provs || []).forEach(p => lanc.push({ id: a.id, cod: a.codigo, corr: cn, m: p.m, v: p.v })); });
       lanc.sort((a, b) => a.m < b.m ? 1 : -1);
-      document.getElementById('st-hist').innerHTML = lanc.slice(0, 6).map(x => `<div class="hl"><span><strong>${esc(x.cod)}</strong> <small style="color:var(--text-muted)">(${esc(x.corr)})</small></span><span>${mesBR(x.m)}</span><b>${brl(x.v)}/cota</b><button class="btn-del" title="Remover" onclick="excluirProvento(${x.id},'${x.m}')">${ICO_LIXO}</button></div>`).join('');
+      $id('st-hist').innerHTML = lanc.slice(0, histTodos ? 999 : 8).map(x => `<div class="hl"><span><strong>${esc(x.cod)}</strong> <small style="color:var(--text-muted)">(${esc(x.corr)})</small></span><span>${mesBR(x.m)}</span><b>${brl(x.v)}/cota</b><button class="btn-del" title="Remover" onclick="excluirProvento(${x.id},'${x.m}')">${ICO_LIXO}</button></div>`).join('') || '<div class="nota" style="text-align:left">Nenhum provento lançado ainda.</div>';
+      const bh = $id('btn-hist'); bh.style.display = lanc.length > 8 ? 'inline' : 'none'; bh.textContent = histTodos ? 'Mostrar só os 8 mais recentes' : `Mostrar todos os ${lanc.length} lançamentos`;
 
-      /* Gráficos Chart.js Institucionais */
-      if (typeof Chart !== 'undefined') {
-        const temDados = divTotal > 0;
-        Chart.defaults.font.family = 'Manrope';
-        Chart.defaults.color = '#64748b';
-
-        if (chartProvInstance) chartProvInstance.destroy();
-        chartProvInstance = new Chart(document.getElementById('chartProventos').getContext('2d'), {
-          type: 'doughnut',
-          data: { 
-            labels: temDados ? ordenado.map(l => `${l.a.codigo} (${l.corr})`) : ['Sem rendimento'], 
-            datasets: [{ 
-              data: temDados ? ordenado.map(l => +l.prov.toFixed(2)) : [1], 
-              backgroundColor: temDados ? ordenado.map((_, k) => PALETA[k % PALETA.length]) : ['#e2e8f0'], 
-              borderWidth: 3, 
-              borderColor: '#ffffff',
-              hoverOffset: 6
-            }] 
-          },
-          options: { 
-            responsive: true, maintainAspectRatio: false, cutout: '68%', 
-            plugins: { legend: { position: 'bottom', labels: { font: { weight: '700', size: 11 }, boxWidth: 10, padding: 16 } } } 
-          }
-        });
-
-        const porMes = {};
-        L.forEach(l => (l.a.provs || []).forEach(p => porMes[p.m] = (porMes[p.m] || 0) + p.v * l.q));
-        const meses = Object.keys(porMes).sort().slice(-12);
-        document.getElementById('st-mes-vazio').style.display = meses.length ? 'none' : 'block';
-        document.getElementById('chartMes').parentElement.style.display = meses.length ? 'block' : 'none';
-        
-        if (chartMesInstance) chartMesInstance.destroy();
-        if (meses.length) chartMesInstance = new Chart(document.getElementById('chartMes').getContext('2d'), {
-          type: 'bar',
-          data: { labels: meses.map(mesBR), datasets: [{ data: meses.map(m => +porMes[m].toFixed(2)), backgroundColor: '#c5a059', borderRadius: 8 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#edf2f7' } } } }
-        });
-
-        const sn = snaps.slice(-90), evoOk = sn.length >= 1;
-        document.getElementById('st-evo-vazio').style.display = evoOk ? 'none' : 'block';
-        document.getElementById('chartEvo').parentElement.style.display = evoOk ? 'block' : 'none';
-        
-        if (chartEvoInstance) chartEvoInstance.destroy();
-        if (evoOk) {
-          const ctxEvo = document.getElementById('chartEvo').getContext('2d');
-          const gradient = ctxEvo.createLinearGradient(0, 0, 0, 220);
-          gradient.addColorStop(0, 'rgba(197, 160, 89, 0.25)');
-          gradient.addColorStop(1, 'rgba(197, 160, 89, 0.0)');
-
-          chartEvoInstance = new Chart(ctxEvo, {
-            type: 'line',
-            data: { 
-              labels: sn.map(s => s.d.split('-').reverse().slice(0, 2).join('/')), 
-              datasets: [
-                { label: 'Valor de mercado', data: sn.map(s => s.val), borderColor: '#c5a059', backgroundColor: gradient, fill: true, tension: .35, borderWidth: 3 },
-                { label: 'Custo investido', data: sn.map(s => s.inv), borderColor: '#0f172a', borderDash: [6, 4], borderWidth: 2, tension: .35 }
-              ] 
-            },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-          });
-        }
-      }
-
-      const r = analisar(L), sc = document.getElementById('st-score');
-      const cor = r.score === null ? '#94a3b8' : r.score >= 85 ? '#059669' : r.score >= 70 ? '#c5a059' : r.score >= 50 ? '#d97706' : '#dc2626';
-      sc.style.setProperty('--p', r.score || 0); sc.style.setProperty('--sc', cor);
-      document.getElementById('st-nota').innerText = r.score === null ? '–' : r.score;
-      document.getElementById('st-grau').innerText = r.score === null ? 'sem dados' : r.score >= 85 ? 'Sólida' : r.score >= 70 ? 'Saudável' : r.score >= 50 ? 'Atenção' : 'Frágil';
-      document.getElementById('state-insights').innerHTML = r.it.map(x => `<div class="ins ${x.n}"><i></i><div>${x.t}</div></div>`).join('');
+      /* Previsibilidade */
+      const rv = L.filter(l => l.classe !== 'Renda Fixa');
+      $id('pv-prev').innerHTML = rv.length ? `<div style="overflow-x:auto"><table class="mini"><thead><tr><th>Ativo</th><th class="num">Média/cota</th><th class="num">Último</th><th class="num">Yield s/ custo a.m.</th><th>Regularidade</th></tr></thead><tbody>${rv.map(l => {
+        const mp = l.mp, cv = mp ? cvProv(mp.vals) : null, yoc = mp && l.inv > 0 ? mp.avg * l.q / l.inv * 100 : null;
+        const reg = cv === null ? '<span class="tag-st mid">poucos dados</span>' : cv < 0.12 ? '<span class="tag-st pos">muito estável</span>' : cv < 0.3 ? '<span class="tag-st mid">estável</span>' : '<span class="tag-st neg">variável</span>';
+        return `<tr><td><b>${esc(l.a.codigo)}</b></td><td class="num">${mp ? brl(mp.avg) : '–'}</td><td class="num">${mp ? brl(mp.ult) : '–'}</td><td class="num">${yoc === null ? '–' : pct(yoc, 2)}</td><td>${reg}</td></tr>`;
+      }).join('')}</tbody></table></div>` : '<div class="vazio">Cadastre ações, FIIs ou ETFs para acompanhar a regularidade dos proventos.</div>';
     }
 
     /* BUSCA DE COTAÇÕES EM TEMPO REAL VIA BRAPI COM ARMAZENAMENTO DE FECHAMENTO */
     async function atualizarCotacoes(manual = false) {
-      const msg = document.getElementById('st-cot-msg');
+      const msg = document.getElementById('st-cot-msg'), bt = document.getElementById('btn-cot');
       const alvo = ativos.filter(a => a.tipo === 'ACAO' || a.tipo === 'FII' || a.tipo === 'ETF');
-      if (!alvo.length) { 
-        if (msg) msg.textContent = 'Nenhum ativo negociável em bolsa para cotar.'; 
-        return; 
-      }
-      
-      let ok = 0, falhas = [];
-      if (msg) msg.textContent = '⚡ Conectando ao serviço de cotações em tempo real...';
-
+      if (!alvo.length) { if (msg) msg.textContent = 'Nenhum ativo de bolsa para cotar.'; return; }
+      let ok = 0; const falhas = [];
+      if (bt) { bt.disabled = true; bt.textContent = '⏳ Buscando…'; }
       for (const a of alvo) {
-        if (msg) msg.textContent = `Buscando cotação de ${a.codigo}...`;
+        if (msg) msg.textContent = `Buscando ${a.codigo}…`;
         try {
-          // Chamada para BRAPI API pública
           const tokenParam = brapiToken ? `?token=${encodeURIComponent(brapiToken)}` : '';
-          const url = `https://brapi.dev/api/quote/${encodeURIComponent(a.codigo)}${tokenParam}`;
-          const res = await fetch(url);
+          const res = await fetch(`https://brapi.dev/api/quote/${encodeURIComponent(a.codigo)}${tokenParam}`);
           if (res.ok) {
             const data = await res.json();
             if (data && data.results && data.results[0] && data.results[0].regularMarketPrice) {
               const preco = data.results[0].regularMarketPrice;
-              a.cotacao = preco;
-              a.fechamento = preco; // Armazena como fechamento diário
-              ok++;
-            } else {
-              falhas.push(a.codigo);
-            }
-          } else {
-            falhas.push(a.codigo);
-          }
-        } catch (err) {
-          falhas.push(a.codigo);
-        }
+              a.cotacao = preco; a.fechamento = preco; ok++;
+            } else falhas.push(a.codigo);
+          } else falhas.push(a.codigo);
+        } catch (err) { falhas.push(a.codigo); }
       }
-
-      if (ok > 0) {
-        registrarSnap();
-        salvarAutomatico();
-      }
+      if (ok > 0) { registrarSnap(); localStorage.setItem('gd_cot_ts', String(Date.now())); salvarAutomatico(); }
+      if (bt) { bt.disabled = false; bt.textContent = '⚡ Atualizar cotações'; }
       renderizarState();
-      
-      if (msg) {
-        msg.textContent = `${ok} cotação(ões) atualizada(s) e gravadas como fechamento!` + 
-          (falhas.length ? ` (Sem resposta: ${falhas.join(', ')})` : '');
-      }
+      if (msg) msg.textContent = `${ok} cotação(ões) atualizada(s) e gravadas como fechamento.` + (falhas.length ? ` Sem resposta: ${falhas.join(', ')}.` : '');
     }
 
     function atualizarInfoCorretoraProvento() {
@@ -1901,6 +2496,12 @@
         registrarSnap(); 
       }
       else if (campo === 'corretora') { a.corretora = formatarCorretora(val); }
+      else if (campo === 'qtd' || campo === 'preco' || campo === 'taxa') {
+        const n = parseFloat(String(val).replace(',', '.'));
+        if (!(n >= 0) || (campo === 'qtd' && !(n > 0))) return renderizarState();
+        a[campo] = n; registrarSnap();
+      }
+      else if (campo === 'vp') { const n = parseFloat(String(val).replace(',', '.')); a.vp = n > 0 ? n : ''; }
       else { a[campo] = String(val).trim(); }
       salvarAutomatico(); renderizarState();
     }
@@ -2034,26 +2635,88 @@
       });
     }
 
-    function renderMetasState() {
-      const L = calcAtivos(), pat = soma(L, l => l.val), cur = {}, livre = livreDoMes();
-      L.forEach(l => cur[l.classe] = (cur[l.classe] || 0) + l.val);
-      const cls = ['FII', 'Ação', 'ETF', 'Renda Fixa'], tot = soma(cls, c => metas.alvos[c] || 0);
-      const dif = c => (metas.alvos[c] || 0) - (pat > 0 ? (cur[c] || 0) / pat * 100 : 0);
-      let h = cls.map(c => { const at = pat > 0 ? (cur[c] || 0) / pat * 100 : 0, d = dif(c); return `<div class="hl"><span><b>${c}</b> · atual ${pct(at, 0)}</span><span>alvo <input class="ghost num" style="width:64px" type="number" min="0" max="100" value="${metas.alvos[c] || 0}" onchange="setAlvo('${c}',this.value)">%</span><b class="${Math.abs(d) < 2 ? '' : d > 0 ? 'neg' : 'pos'}">${d > 0 ? 'faltam ' : 'sobram '}${pct(Math.abs(d), 0)}</b></div>`; }).join('');
-      const alvoC = [...cls].sort((a, b) => dif(b) - dif(a))[0];
-      if (pat > 0 && dif(alvoC) >= 2) h += `<div class="ins warn" style="margin-top:8px"><i></i><div>Próximo aporte: <b>${alvoC}</b> está ${pct(dif(alvoC), 0)} abaixo do alvo${livre > 0 ? ` — use parte dos <b>${brl(livre)}</b> livres do mês` : ''}.</div></div>`;
-      if (Math.abs(tot - 100) > 0.5) h += `<div class="nota">Os alvos somam ${pct(tot, 0)}; ajuste para 100%.</div>`;
-      document.getElementById('al-out').innerHTML = h;
-      const ri = document.getElementById('ra-in'); if (document.activeElement !== ri) ri.value = metas.rendaAlvo || '';
-      const yM = pat > 0 ? soma(L, l => l.prov) / pat : 0; let r = '';
-      if (metas.rendaAlvo > 0 && yM > 0) {
-        const falta = metas.rendaAlvo / yM - pat;
-        r += falta <= 0 ? `<div class="analysis-item">Meta de renda já atingida no yield atual.</div>` : `<div class="analysis-item">Com o yield atual (${pct(yM * 100, 2)} a.m.), faltam <strong>${brl(falta)}</strong> de patrimônio${livre > 0 ? ` — aportando ${brl(livre)}/mês, ~<strong>${Math.ceil(falta / livre)}</strong> meses (sem contar valorização)` : ''}.</div>`;
-      }
-      const pv = L.filter(l => l.classe === 'FII' && parseFloat(l.a.vp) > 0).map(l => ({ c: l.a.codigo, x: l.c / parseFloat(l.a.vp) }));
-      r += pv.length ? pv.map(p => `<div class="hl"><span><b>${esc(p.c)}</b></span><span>P/VP ${p.x.toFixed(2).replace('.', ',')}</span><b class="${p.x < 0.9 ? 'pos' : p.x > 1.1 ? 'neg' : ''}">${p.x < 0.9 ? 'desconto' : p.x > 1.1 ? 'ágio' : 'justo'}</b></div>`).join('') : '<div class="nota">Informe o VP/cota na tabela para ver o P/VP dos FIIs.</div>';
-      document.getElementById('ra-out').innerHTML = r;
+    /* ---------------- METAS, APORTE E SIMULADOR ---------------- */
+    function simular(pat, aporte, taxaAA, meta, horizonte) {
+      const i = Math.pow(1 + taxaAA / 100, 1 / 12) - 1, serie = [pat]; let v = pat, m = 0;
+      const lim = horizonte || 600;
+      while ((horizonte ? m < lim : (v < meta && m < lim))) { v = v * (1 + i) + aporte; m++; serie.push(v); }
+      return { m, ok: v >= meta, serie, final: v };
     }
+    const duracao = m => { const a = Math.floor(m / 12), r = m % 12; return (a ? a + (a === 1 ? ' ano' : ' anos') : '') + (a && r ? ' e ' : '') + (r || !a ? r + (r === 1 ? ' mês' : ' meses') : ''); };
+
+    function renderMetasState(M) {
+      M = M || modeloState();
+      const { L, pat, prov } = M, livre = livreDoMes(), cur = {};
+      L.forEach(l => { cur[l.classe] = (cur[l.classe] || 0) + l.val; });
+      const cls = ['FII', 'Ação', 'ETF', 'Renda Fixa'], al = metas.alvos || {}, tot = soma(cls, c => al[c] || 0);
+      const at = c => pat > 0 ? (cur[c] || 0) / pat * 100 : 0, dif = c => (al[c] || 0) - at(c);
+
+      /* Aporte sugerido */
+      const ai = $id('al-aporte'), aporte = metas.aporteSim !== undefined ? metas.aporteSim : Math.max(0, Math.round(livre));
+      if (document.activeElement !== ai) ai.value = metas.aporteSim !== undefined ? metas.aporteSim : '';
+      ai.placeholder = 'livre: ' + Math.max(0, Math.round(livre));
+      const need = cls.map(c => Math.max(0, (al[c] || 0) * (pat + aporte) / 100 - (cur[c] || 0))), sn = need.reduce((a, b) => a + b, 0);
+      const aloc = need.map(n => sn > 0 ? n * aporte / sn : 0);
+      let h = cls.map((c, k) => `<div class="rk"><div class="rk-top"><b>${c}</b><span class="rk-val">alvo <input class="ghost num" style="width:64px" type="number" min="0" max="100" value="${al[c] || 0}" onchange="setAlvo('${c}',this.value)">%</span></div>
+        <div class="rk-bar t"><i style="width:${Math.min(100, at(c)).toFixed(1)}%;background:${CLASSE_COR[c]}"></i>${al[c] > 0 ? `<u style="left:${Math.min(100, al[c])}%"></u>` : ''}</div>
+        <div class="rk-sub">atual ${pct(at(c), 0)} · ${Math.abs(dif(c)) < 2 ? 'dentro do alvo' : dif(c) > 0 ? `faltam ${pct(dif(c), 0)}` : `sobram ${pct(-dif(c), 0)}`}${aporte > 0 && aloc[k] >= 1 ? ` · <b style="color:var(--primary-gold-dark)">aportar ${brl(aloc[k])}</b>` : ''}</div></div>`).join('');
+      if (pat <= 0) h = '<div class="vazio">Cadastre ativos para calcular o aporte por classe.</div>';
+      if (Math.abs(tot - 100) > 0.5) h += `<div class="ins warn" style="margin-top:8px"><i></i><div>Os alvos somam ${pct(tot, 0)}. Ajuste para 100% para o aporte sugerido fazer sentido.</div></div>`;
+      $id('al-out').innerHTML = h;
+
+      /* Meta de renda e P/VP */
+      const ri = $id('ra-in'); if (document.activeElement !== ri) ri.value = metas.rendaAlvo || '';
+      const yM = pat > 0 ? prov / pat : 0; let r = '';
+      if (metas.rendaAlvo > 0) {
+        const prog = Math.min(100, prov / metas.rendaAlvo * 100);
+        r += `<div class="rk"><div class="rk-top"><b>Renda atual</b><span class="rk-val">${brl(prov)} de ${brl(metas.rendaAlvo)}</span></div><div class="rk-bar"><i style="width:${prog.toFixed(1)}%;background:#059669"></i></div><div class="rk-sub">${pct(prog, 0)} da meta de renda mensal</div></div>`;
+        if (yM > 0) {
+          const falta = metas.rendaAlvo / yM - pat;
+          r += falta <= 0 ? '<div class="analysis-item">Meta de renda já atingida no yield atual.</div>' : `<div class="analysis-item">Com o yield atual (${pct(yM * 100, 2)} a.m.), faltam <strong>${brl(falta)}</strong> de patrimônio${livre > 0 ? ` — aportando ${brl(livre)}/mês, ~<strong>${Math.ceil(falta / livre)}</strong> meses (sem contar valorização)` : ''}.</div>`;
+        }
+      } else r += '<div class="nota" style="text-align:left">Informe a renda mensal que você quer receber para ver o quanto falta.</div>';
+      const pv = L.filter(l => l.classe === 'FII' && parseFloat(l.a.vp) > 0).map(l => ({ c: l.a.codigo, x: l.c / parseFloat(l.a.vp) }));
+      r += pv.length ? pv.map(p => `<div class="hl"><span><b>${esc(p.c)}</b></span><span>P/VP ${p.x.toFixed(2).replace('.', ',')}</span><b class="${p.x < 0.9 ? 'pos' : p.x > 1.1 ? 'neg' : ''}">${p.x < 0.9 ? 'desconto' : p.x > 1.1 ? 'ágio' : 'justo'}</b></div>`).join('') : '<div class="nota">Informe o VP/cota de um FII na aba Carteira para ver o P/VP.</div>';
+      $id('ra-out').innerHTML = r;
+
+      /* Simulador */
+      const apo = metas.simAporte !== undefined ? metas.simAporte : Math.max(0, Math.round(livre));
+      const taxa = metas.simTaxa !== undefined ? metas.simTaxa : Math.round(cdiAA * 0.85 * 10) / 10;
+      const meta = metas.simMeta > 0 ? metas.simMeta : 1000000;
+      [['sim-aporte', 'simAporte', Math.max(0, Math.round(livre))], ['sim-taxa', 'simTaxa', Math.round(cdiAA * 0.85 * 10) / 10], ['sim-meta', 'simMeta', 1000000]].forEach(([id, k, def]) => {
+        const el = $id(id); if (document.activeElement !== el) el.value = metas[k] !== undefined ? metas[k] : ''; el.placeholder = String(def);
+      });
+      const S = simular(pat, apo, taxa, meta), S0 = simular(pat, 0, taxa, meta), S1 = simular(pat, apo + 100, taxa, meta);
+      const hoje = new Date(), base = hoje.getFullYear() * 12 + hoje.getMonth();
+      const fim = m => nomeMes(base + m, true) + '/' + Math.floor((base + m) / 12);
+      const marcos = [...new Set([100000, 250000, 500000, 1000000, meta].filter(x => x <= meta))].sort((a, b) => a - b);
+      let o = `<div class="sim-grid">
+        <div class="${S.ok ? 'ok' : ''}">Meta de ${brl(meta)}<b>${pat >= meta ? 'já atingida' : S.ok ? duracao(S.m) : 'mais de 50 anos'}</b>${S.ok && pat < meta ? `<small>previsto para ${fim(S.m)}</small>` : ''}</div>
+        <div>Aporte mensal<b>${brl(apo)}</b></div>
+        <div>Rentabilidade líquida<b>${pct(taxa)} a.a.</b></div>
+        <div>Sem novos aportes<b>${pat >= meta ? 'já atingida' : S0.ok ? duracao(S0.m) : 'mais de 50 anos'}</b></div>
+      </div>`;
+      if (pat < meta && S.ok && S1.ok && S1.m < S.m) o += `<div class="ins ok"><i></i><div>Cada <b>R$ 100</b> a mais por mês antecipa a meta em <b>${S.m - S1.m} mês(es)</b>.</div></div>`;
+      if (pat < meta && !S.ok) o += '<div class="ins warn"><i></i><div>Neste ritmo a meta fica distante. Aumente o aporte ou revise a rentabilidade esperada.</div></div>';
+      o += '<div style="overflow-x:auto;margin-top:10px"><table class="mini"><thead><tr><th>Marco</th><th class="num">Previsão</th><th class="num">Quando</th></tr></thead><tbody>' + marcos.map(mk => {
+        const s = simular(pat, apo, taxa, mk);
+        return `<tr><td><b>${brl(mk)}</b></td><td class="num">${pat >= mk ? 'atingido' : s.ok ? duracao(s.m) : '–'}</td><td class="num">${pat >= mk ? '✓' : s.ok ? fim(s.m) : '–'}</td></tr>`;
+      }).join('') + '</tbody></table></div>';
+      $id('sim-out').innerHTML = o;
+
+      const H = Math.min(600, Math.max(24, S.ok ? S.m : 240)), P1 = simular(pat, apo, taxa, meta, H), P0 = simular(pat, 0, taxa, meta, H);
+      const anos = Math.ceil(H / 12), idx = Array.from({ length: anos + 1 }, (_, k) => Math.min(k * 12, H));
+      mkChart('chartSim', {
+        type: 'line',
+        data: { labels: idx.map(k => k === 0 ? 'Hoje' : (k / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' a'), datasets: [
+          { label: 'Com aportes', data: idx.map(k => +P1.serie[k].toFixed(2)), borderColor: '#c5a059', backgroundColor: 'rgba(197,160,89,.14)', fill: true, tension: .3, borderWidth: 3, pointRadius: 0 },
+          { label: 'Só rentabilidade', data: idx.map(k => +P0.serie[k].toFixed(2)), borderColor: '#0f172a', borderDash: [6, 4], borderWidth: 2, tension: .3, pointRadius: 0 },
+          { label: 'Meta', data: idx.map(() => meta), borderColor: '#059669', borderWidth: 1.5, pointRadius: 0 }
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: tipBrl }, scales: { y: { ticks: { callback: tickBrl }, grid: { color: '#edf2f7' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } } }
+      });
+    }
+
     /* ===== Extrato & Saúde: leitura e análise 100% local ===== */
     let extrato = []; try { extrato = JSON.parse(localStorage.getItem('gd_extrato') || '[]'); } catch (e) {}
     const EX_CATS = [
@@ -2208,7 +2871,6 @@
       const prox = M.find(m => pat < m);
       document.getElementById('rota-sub').innerHTML = prox ? `Próximo marco: <b>${brl(prox)}</b> · faltam <b>${brl(prox - pat)}</b>` : 'Primeiro milhão conquistado. 🏆';
     }
-    { const _rs = renderizarState; renderizarState = function () { _rs(); renderMetasState(); renderRota(); }; }
 
     /* Backup manual */
     function exportarBackup() {
@@ -2222,6 +2884,7 @@
           const d = JSON.parse(r.result); if (!d.bancoMensal || !d.ativos) throw 0;
           if (!confirm('Substituir TODOS os dados atuais pelo backup?')) return;
           bancoMensal = d.bancoMensal; ativos = d.ativos; snaps = d.snaps || []; rendas = d.rendas || {}; metas = d.metas || metas;
+          normalizarDados();
           salvarAutomatico(); renderizarDashboard(); renderizarState(); renderizarRecomendacoes();
         } catch (e) { alert('Arquivo de backup inválido.'); }
         inp.value = '';
@@ -2231,6 +2894,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       atualizarRelogio();
+      if (normalizarDados()) salvarAutomatico();
       renderizarDashboard();
       renderizarState();
       renderizarRecomendacoes();
