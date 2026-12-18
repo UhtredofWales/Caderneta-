@@ -264,7 +264,21 @@
     .pinfo { font-size: .72rem; color: var(--text-muted); font-weight: 700; padding: 4px 8px 0; }
     .badge-ultima { background: #fef3c7; color: #92400e; margin-left: 6px; }
     
-    .c-acoes { text-align: right; padding-top: 4px; }
+    .c-acoes { text-align: right; padding-top: 4px; display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+    .btn-cod { background: none; border: none; color: #cbd5e1; cursor: pointer; padding: 8px; border-radius: 8px; display: inline-flex; transition: .15s; }
+    .btn-cod:hover { color: var(--primary-gold-dark); background: #fef3c7; }
+    .btn-cod.on { color: var(--primary-gold-dark); }
+    .ledger.compacto .btn-cod { padding: 3px; }
+    .modal.cod { max-width: 780px; }
+    .btn-cam { margin-top: 8px; width: 100%; }
+    #scan-video { width: 100%; max-height: 62vh; background: #000; border-radius: 12px; display: block; object-fit: cover; }
+    .scan-wrap { position: relative; }
+    .scan-wrap::after { content: ''; position: absolute; left: 6%; right: 6%; top: 50%; height: 2px; background: rgba(220,38,38,.85); box-shadow: 0 0 8px rgba(220,38,38,.8); pointer-events: none; }
+    .scan-dica { font-size: .82rem; font-weight: 600; color: var(--text-muted); margin-top: 10px; line-height: 1.4; }
+    .cod-barra { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; padding: 18px 14px 10px; margin-top: 4px; text-align: center; }
+    .cod-barra svg { display: block; width: 100%; height: 130px; }
+    .cod-barra .cod-txt { margin-top: 8px; font-size: .82rem; font-weight: 700; letter-spacing: .5px; word-break: break-all; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .cod-barra .cod-aviso { font-size: .8rem; font-weight: 600; color: var(--text-muted); padding: 18px 8px; }
     .prog-wrap { display: flex; align-items: center; gap: 12px; font-size: .82rem; font-weight: 700; color: var(--text-muted); }
     .prog-wrap .pbar { width: 160px; margin: 0; }
     .vazio { text-align: center; color: var(--text-muted); font-weight: 700; padding: 36px !important; }
@@ -390,9 +404,9 @@
     .ledger.compacto .c-acoes { padding-top: 0; }
     .ledger.compacto .btn-del { padding: 3px; }
     @media (min-width: 861px) {
-      .ledger .lhead, .ledger .lrow { grid-template-columns: 28px minmax(170px, 1fr) 156px 270px 54px 104px 124px 32px; gap: 10px; align-items: center; padding-left: 18px; padding-right: 18px; }
+      .ledger .lhead, .ledger .lrow { grid-template-columns: 28px minmax(170px, 1fr) 156px 270px 54px 104px 124px 64px; gap: 10px; align-items: center; padding-left: 18px; padding-right: 18px; }
       #aba-gastos .ledger { overflow-x: auto; }
-      #tabela-contas { min-width: 1030px; }
+      #tabela-contas { min-width: 1062px; }
       .ledger .lhead .c { text-align: center; }
       .ledger .lrow .chk { margin-top: 0; }
       .ledger .lrow .c-val { display: contents; }
@@ -404,7 +418,7 @@
       .ledger .lrow .c-par .ghost.par { width: 64px; flex: none; }
       .ledger .lrow .c-par .pbar { margin: 0; width: 28px; height: 5px; flex: none; }
       .ledger .lrow .c-par .pinfo { padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-      .ledger .lrow .c-acoes { padding: 0; text-align: center; }
+      .ledger .lrow .c-acoes { padding: 0; text-align: center; justify-content: center; }
     }
     #aba-state table th, #aba-state table td { padding: 10px 12px; vertical-align: middle; }
     #aba-state table td.num, #aba-state table th.num { white-space: nowrap; }
@@ -816,6 +830,8 @@
           </select>
           <input type="text" id="c-parcela" placeholder="Parcela (3/10, 10x...)" oninput="dicaParcela(this.value)">
           <input type="number" min="1" max="31" id="c-venc" placeholder="Dia do venc. (1-31)">
+          <input type="text" id="c-cod" inputmode="numeric" autocomplete="off" placeholder="Cód. de barras (opcional)">
+          <button type="button" class="btn-action btn-secondary" title="Escanear o código com a câmera" onclick="escanearCodigo('form')">📷 Escanear</button>
           <input type="text" id="c-tags" list="dl-tags" placeholder="Etiquetas (vírgula)">
           <label class="chk-inline" title="Conta de uso único: não é copiada para o mês seguinte"><input type="checkbox" id="c-unico"> Única (não repete)</label>
           <label class="chk-inline" title="Bem ou imóvel: as parcelas pagas somam no patrimônio líquido"><input type="checkbox" id="c-estate"> 🏠 Estate</label>
@@ -1211,6 +1227,35 @@
     </div>
   </div>
 
+  <!-- MODAL DE CÓDIGO DE BARRAS -->
+  <div class="modal-overlay" id="modalCod" onclick="if(event.target===this)fecharCodigo()">
+    <div class="modal cod">
+      <h3 id="cod-titulo">Código de barras</h3>
+      <input type="hidden" id="cod-id">
+      <div class="modal-field">
+        <label>Linha digitável ou código de barras</label>
+        <input type="text" id="cod-input" inputmode="numeric" autocomplete="off" placeholder="Cole aqui o código do boleto" oninput="desenharCodigo()">
+        <button type="button" class="btn-action btn-secondary btn-cam" onclick="escanearCodigo('modal')">📷 Escanear com a câmera</button>
+      </div>
+      <div class="cod-barra" id="cod-barra"></div>
+      <div class="modal-actions">
+        <button class="btn-action btn-secondary" onclick="fecharCodigo()">Fechar</button>
+        <button class="btn-action btn-secondary" onclick="copiarCodigo()">Copiar código</button>
+        <button class="btn-action" onclick="salvarCodigo()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCANNER DE CÓDIGO DE BARRAS (CÂMERA) -->
+  <div class="modal-overlay" id="modalScan" onclick="if(event.target===this)fecharScanner()">
+    <div class="modal cod">
+      <h3>Escanear código de barras</h3>
+      <div class="scan-wrap"><video id="scan-video" playsinline muted></video></div>
+      <div class="scan-dica" id="scan-dica">Deixe o código de barras do boleto na horizontal, bem iluminado, alinhado à linha vermelha.</div>
+      <div class="modal-actions"><button class="btn-action btn-secondary" onclick="fecharScanner()">Cancelar</button></div>
+    </div>
+  </div>
+
   <script>
     /* FIREBASE CONFIG & AUTH */
     const FIREBASE_CONFIG = {
@@ -1452,7 +1497,7 @@
         if (a < 1 || a > p.total) return null;
         parcela = a + '-' + p.total;
       }
-      return { ...it, id: uid(), parcela, etiquetas: [...(it.etiquetas || [])], valor_pago: 0, status: 'Pendente', serie: it.serie || uid() };
+      return { ...it, id: uid(), parcela, etiquetas: [...(it.etiquetas || [])], valor_pago: 0, status: 'Pendente', cod: '', serie: it.serie || uid() };
     }
 
     function dicaParcela(v) {
@@ -1506,6 +1551,7 @@
 
     const CAT_COR = { Fixa: '#c5a059', Cartao: '#d97706', Variavel: '#059669', Outros: '#dc2626' };
     const fechados = new Set();
+    const ICO_BARRAS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="4" width="2" height="16"/><rect x="6" y="4" width="1" height="16"/><rect x="9" y="4" width="3" height="16"/><rect x="14" y="4" width="1" height="16"/><rect x="17" y="4" width="2" height="16"/><rect x="21" y="4" width="1" height="16"/></svg>';
     const ICO_LIXO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
     function toggleGrupo(cat) { fechados.has(cat) ? fechados.delete(cat) : fechados.add(cat); renderTabela(); }
 
@@ -1538,7 +1584,7 @@
         <div class="c-cat"><select class="ghost" onchange="editar('${id}','categoria',this.value)">${Object.entries(CAT_LABEL).map(([k, l]) => `<option value="${k}" ${k === i.categoria ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         <div class="c-par"><input class="ghost par" value="${i.parcela && i.parcela !== '-' ? esc(i.parcela) : ''}" placeholder="—" title="Aceita 3/10, 3 de 10, 10x" onchange="editar('${id}','parcela',this.value)">${pinfo}</div>
         <div class="c-val"><input class="ghost venc" type="number" min="1" max="31" value="${i.venc || ''}" placeholder="dia" title="Dia do vencimento" onchange="editar('${id}','venc',this.value)"><input class="ghost num" type="number" step="0.01" min="0" value="${v.toFixed(2)}" onchange="editar('${id}','valor',this.value)"><span class="badge ${paga ? 'badge-pago' : sv ? sv.cls : 'badge-pendente'}">${paga ? 'Pago ' + brl(vp) : sv ? sv.txt : 'Pendente'}</span></div>
-        <div class="c-acoes"><button class="btn-del" title="Excluir" onclick="excluirConta('${id}')">${ICO_LIXO}</button></div>
+        <div class="c-acoes"><button class="btn-cod ${i.cod ? 'on' : ''}" title="${i.cod ? 'Ver / copiar código de barras' : 'Adicionar código de barras'}" onclick="abrirCodigo('${id}')">${ICO_BARRAS}</button><button class="btn-del" title="Excluir" onclick="excluirConta('${id}')">${ICO_LIXO}</button></div>
       </div>`;
     }
 
@@ -1677,8 +1723,9 @@
       if (campo === 'nome') { val = String(val).trim(); if (!val) return renderizarDashboard(); }
       if (campo === 'parcela') { const p = parseParcela(val); val = p ? p.atual + '-' + p.total : '-'; }
       if (campo === 'venc') { val = parseInt(val); val = val >= 1 && val <= 31 ? val : ''; }
+      if (campo === 'cod') val = String(val).replace(/\D/g, '');
       it[campo] = val; it.serie = it.serie || uid();
-      if (replicar) posteriores().forEach(o => {
+      if (replicar && campo !== 'cod') posteriores().forEach(o => {
         const l = bancoMensal[o.k], x = irmao(l, it, nomeAntigo); if (!x) return;
         x.serie = it.serie;
         if (campo === 'parcela') {
@@ -1710,12 +1757,115 @@
         parcela: p ? p.atual + '-' + p.total : '-',
         etiquetas: [...new Set(document.getElementById('c-tags').value.split(',').map(t => t.trim()).filter(Boolean))],
         status: 'Pendente',
+        cod: document.getElementById('c-cod').value.replace(/\D/g, ''),
         estate: document.getElementById('c-estate').checked
       };
       if (document.getElementById('c-unico').checked && !isUnico(item)) item.etiquetas.push('único');
       bancoMensal[chaveAtual()].push(item);
       if (replicar) posteriores().forEach(o => { const c = deslocar(item, o.idx - idxAtual()); if (c) bancoMensal[o.k].push(c); });
       salvarAutomatico(); e.target.reset(); document.getElementById('c-dica').textContent = ''; renderizarDashboard();
+    }
+
+    /* ---- Código de barras do boleto ---- */
+    /* Aceita o código de barras (44 dígitos) ou a linha digitável (47 de boleto bancário, 48 de conta de consumo/tributo) */
+    function codigo44(s) {
+      s = String(s || '').replace(/\D/g, '');
+      if (s.length === 44) return s;
+      if (s.length === 47) { const c1 = s.slice(0, 10), c2 = s.slice(10, 21), c3 = s.slice(21, 32); return c1.slice(0, 4) + s[32] + s.slice(33) + c1.slice(4, 9) + c2.slice(0, 10) + c3.slice(0, 10); }
+      if (s.length === 48) return s.slice(0, 11) + s.slice(12, 23) + s.slice(24, 35) + s.slice(36, 47);
+      return null;
+    }
+    /* Desenha em ITF (Intercalado 2 de 5), o padrão dos boletos brasileiros */
+    function svgITF(d) {
+      const P = ['nnwwn', 'wnnnw', 'nwnnw', 'wwnnn', 'nnwnw', 'wnwnn', 'nwwnn', 'nnnww', 'wnnwn', 'nwnwn'], N = 2, W = 5, Q = 20;
+      let x = Q, r = '';
+      const bar = w => { r += `<rect x="${x}" y="0" width="${w}" height="100"/>`; x += w; }, sp = w => { x += w; };
+      bar(N); sp(N); bar(N); sp(N);
+      for (let i = 0; i < d.length; i += 2) { const a = P[+d[i]], b = P[+d[i + 1]]; for (let k = 0; k < 5; k++) { bar(a[k] === 'w' ? W : N); sp(b[k] === 'w' ? W : N); } }
+      bar(W); sp(N); bar(N);
+      return `<svg viewBox="0 0 ${x + Q} 100" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000" xmlns="http://www.w3.org/2000/svg">${r}</svg>`;
+    }
+    function abrirCodigo(id) {
+      const it = achar(id); if (!it) return;
+      document.getElementById('cod-id').value = id;
+      document.getElementById('cod-titulo').textContent = it.nome;
+      document.getElementById('cod-input').value = it.cod || '';
+      desenharCodigo();
+      document.getElementById('modalCod').style.display = 'flex';
+      if (!it.cod) setTimeout(() => document.getElementById('cod-input').focus(), 50);
+    }
+    function fecharCodigo() { document.getElementById('modalCod').style.display = 'none'; }
+    function desenharCodigo() {
+      const raw = document.getElementById('cod-input').value.replace(/\D/g, ''), box = document.getElementById('cod-barra');
+      if (!raw) { box.innerHTML = '<div class="cod-aviso">Cole o código para ver o código de barras.</div>'; return; }
+      const c = codigo44(raw);
+      box.innerHTML = c
+        ? svgITF(c) + `<div class="cod-txt">${esc(raw)}</div>`
+        : `<div class="cod-aviso">O código tem ${raw.length} dígitos. Precisa ter 44 (código de barras), 47 (boleto) ou 48 (conta de consumo). Dá para salvar e copiar mesmo assim.</div><div class="cod-txt">${esc(raw)}</div>`;
+    }
+    function salvarCodigo() {
+      const id = document.getElementById('cod-id').value;
+      editar(id, 'cod', document.getElementById('cod-input').value);
+      fecharCodigo(); toast('Código salvo.');
+    }
+    function copiarCodigo() {
+      const raw = document.getElementById('cod-input').value.replace(/\D/g, ''); if (!raw) return toast('Não há código para copiar.');
+      const ok = () => toast('Código copiado.'), falha = () => { const i = document.getElementById('cod-input'); i.select(); document.execCommand('copy') ? ok() : toast('Selecione e copie manualmente.'); };
+      navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(raw).then(ok, falha) : falha();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharScanner(); fecharCodigo(); } });
+
+    /* ---- Escanear com a câmera ---- */
+    let scanStream = null, scanTimer = null, scanDestino = null, zxingLib = null;
+    function carregarZXing() {
+      if (window.ZXing) return Promise.resolve();
+      return zxingLib || (zxingLib = new Promise((ok, no) => {
+        const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+        sc.onload = ok; sc.onerror = () => { zxingLib = null; no(new Error('zxing')); }; document.head.appendChild(sc);
+      }));
+    }
+    async function escanearCodigo(destino) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('A câmera só funciona abrindo o app por https ou localhost.'); return; }
+      scanDestino = destino;
+      const v = document.getElementById('scan-video'), dica = document.getElementById('scan-dica');
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, audio: false });
+      } catch (e) { toast('Não consegui abrir a câmera. Libere a permissão no navegador.'); return; }
+      v.srcObject = scanStream; await v.play().catch(() => {});
+      document.getElementById('modalScan').style.display = 'flex';
+      dica.textContent = 'Deixe o código de barras do boleto na horizontal, bem iluminado, alinhado à linha vermelha.';
+      const aceitar = txt => {
+        const d = String(txt || '').replace(/\D/g, '');
+        if (d.length !== 44 && d.length !== 47 && d.length !== 48) return false;
+        fecharScanner();
+        if (scanDestino === 'form') document.getElementById('c-cod').value = d;
+        else { document.getElementById('cod-input').value = d; desenharCodigo(); }
+        toast('Código lido.'); return true;
+      };
+      let det = null;
+      if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['itf'] }); } catch (e) { det = null; } }
+      if (det) {
+        scanTimer = setInterval(async () => { try { const r = await det.detect(v); for (const b of r) if (aceitar(b.rawValue)) return; } catch (e) {} }, 300);
+      } else {
+        dica.textContent = 'Carregando leitor...';
+        try { await carregarZXing(); } catch (e) { fecharScanner(); toast('Não consegui carregar o leitor. Verifique a internet ou digite o código.'); return; }
+        dica.textContent = 'Deixe o código de barras do boleto na horizontal, bem iluminado, alinhado à linha vermelha.';
+        const hints = new Map(); hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.ITF]); hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+        const reader = new ZXing.BrowserMultiFormatReader(hints), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+        scanTimer = setInterval(() => {
+          if (!v.videoWidth) return; cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0);
+          try {
+            const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)));
+            aceitar(reader.decodeBitmap(bmp).getText());
+          } catch (e) {}
+        }, 250);
+      }
+    }
+    function fecharScanner() {
+      clearInterval(scanTimer); scanTimer = null;
+      if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+      const v = document.getElementById('scan-video'); if (v) v.srcObject = null;
+      const m = document.getElementById('modalScan'); if (m) m.style.display = 'none';
     }
 
     function excluirConta(id) {
